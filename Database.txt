@@ -1,0 +1,82 @@
+// MariaDB Database Tables Creation File
+// Author: Mr. Redacted
+//
+// Notes: MariaDB is an open-source fork of mySQL created by the original developers after Oracle acquired mySQL.
+// It should be effectively equivalent to mySQL, but more free and it's "already installed" on my system rather
+// than "installation conflicts with operating system components".
+
+// Table creation statements in valid creation order.
+// Since I was the one writing the database, I decided to take the more-normalized approach to the Dues table(s).
+// It wouldn't take me too long to convert it back if needed.
+
+CREATE TABLE Members (
+	memberID INTEGER PRIMARY KEY,
+	phone VARCHAR(15),
+	email VARCHAR(64),
+	permission TINYINT NOT NULL,
+	clubJoinDay DATETIME,
+	lastLogin DATETIME,
+	accountFlagged BOOLEAN DEFAULT FALSE
+	);
+	
+CREATE TABLE Logins (
+	memberID INTEGER PRIMARY KEY,
+	userName VARCHAR(32) NOT NULL,
+	passwordHash CHAR(66) NOT NULL,
+	isActive BOOLEAN DEFAULT TRUE,
+	CONSTRAINT login_memberID_fk FOREIGN KEY (memberID) REFERENCES Members (memberID) ON DELETE CASCADE
+	);
+
+CREATE TABLE Events (
+	eventID INTEGER PRIMARY KEY,
+	name VARCHAR(64),
+	location VARCHAR(64),
+	description VARCHAR(256),
+	startTime DATETIME,
+	endTime DATETIME
+	);
+
+CREATE TABLE Attendance (
+	memberID INTEGER,
+	eventID INTEGER,
+	attended BOOLEAN DEFAULT FALSE,
+	CONSTRAINT attendance_pk PRIMARY KEY (memberID, eventID),
+	CONSTRAINT attend_memberID_fk FOREIGN KEY (memberID) REFERENCES Members (memberID) ON DELETE CASCADE,
+	CONSTRAINT attend_eventID_fk FOREIGN KEY (eventID) REFERENCES Events (eventID) ON DELETE CASCADE
+	);
+
+CREATE TABLE Dues (
+	dueID INTEGER PRIMARY KEY,
+	dueDate DATETIME,
+	dueAmount DECIMAL
+	);
+	
+CREATE TABLE DuesHistory (
+	dueID INTEGER,
+	memberID INTEGER,
+	paid BOOLEAN DEFAULT FALSE,
+	CONSTRAINT dueHist_dueID_fk FOREIGN KEY (dueID) REFERENCES Dues (dueID) ON DELETE CASCADE,
+	CONSTRAINT dueHist_memberID_fk FOREIGN KEY (memberID) REFERENCES Members (memberID) ON DELETE CASCADE,
+	CONSTRAINT duesHistory_pk PRIMARY KEY (memberID, dueID)
+	);
+
+// Display tables
+
+show tables;
+show columns from Members;
+show columns from Logins;
+show columns from Events;
+show columns from Attendance;
+show columns from Dues;
+show columns from DuesHistory;
+
+// Use to rapidly clear tables to test changes to above SQL code:
+
+DROP TABLE DuesHistory;
+DROP TABLE Dues;
+DROP TABLE Attendance;
+DROP TABLE Events;
+DROP TABLE Logins;
+DROP TABLE Members;
+
+// End of file
