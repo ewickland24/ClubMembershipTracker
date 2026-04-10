@@ -1,11 +1,8 @@
-<!doctype html>
-<html>
-<head>
-	<title>Home page</title>
-	</head>
-	<body>
-		<h1>Home Page!</h1>
-		<p>Hello {{content}}!</p>
+{% extends "baseTemplate.html" %}
+{% block title %}Home Page{% endblock %}
+{% block header %}INDEX.HTML, dude!!!{% endblock %}
+{% block content %}
+<p>Hello {{content}}!</p>
 		{% for x in peopleNames %}
 			{% if x == content %}
 				<p>Welcome back!</p>
@@ -15,5 +12,4 @@
 			<p>Isn't that so cool?</p>
 		{% endif %}
 		<p>{{var}}</p>
-	</body>
-</html>
+{% endblock %}

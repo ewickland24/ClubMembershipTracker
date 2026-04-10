@@ -24,8 +24,31 @@ def signingInHome():
 
 @app.route("/admin/")
 def admin():
-	#if (admin): allow admin page. Otherwise, redrect
+	#if (admin): allow admin page. Otherwise, redirect
 	return redirect(url_for("login", name="Admin")) #note: making the name="admin" will infinitely redirect to admin
+
+# Eliana Experiments ============================
+@app.route("/homePage")
+def homePage():
+	return render_template("homePage.html");
+    
+@app.route("/myProfile")
+def myProfile():
+	return render_template("profilePage.html"); # how can we get a name in here using the search bar?
+
+# pages for the "Options" dropdown 
+@app.route("/signOut")
+def signOut():
+	return "    YOU ARE SIGNED OUT. (Sort of.) (Not really.)";
+    
+@app.route("/viewAsGuest")
+def guestView():
+	return render_template("guestProfile.html");
+    
+@app.route("/aVeryHungryDoor...")
+def door3():
+	return "<h1>OM NOM NOM NOM</h1><pre>\n\n\n...\n\n\n<pre><h4>*burp*<h4>";
+#================================================
 
 if __name__ == "__main__":
 	app.run(debug=True) #dynamically update while in debug mode

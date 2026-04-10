@@ -1,0 +1,15 @@
+{% extends "baseTemplate.html" %}
+{% block title %}Profile{% endblock%}
+{% block header %}You{% endblock %}
+{% block content %}
+<p>Hello {{content}}!</p>
+		{% for x in peopleNames %}
+			{% if x == content %}
+				<p>Welcome back!</p>
+			{% endif %}
+		{% endfor %}
+		{% if content == "there" %}
+			<p>Isn't that so cool?</p>
+		{% endif %}
+		<p>{{var}}</p>
+{% endblock %}
