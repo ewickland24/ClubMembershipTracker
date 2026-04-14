@@ -18,7 +18,7 @@ conn = mariadb.connect(
 	password = "TemporaryAuthentication",
 	host = "localhost",
 	port = 3306,
-	database = "test")
+	database = "ClubDB")
 # Creates a "Cursor" object using the Connection. The cursor is our primary SQL interface, both sending SQL commands via .execute()
 # and receiving data from the SQl command results.
 pointer = conn.cursor()
@@ -39,4 +39,7 @@ pointer.execute("SELECT * FROM Events");
 # Fetches the first tuple from the previous SELECT statement output, and assigns the tuple values to individual variables.
 (ID, name, location, desc, n1, n2) = pointer.fetchone()
 print(desc)
+
+# Deletes the all entries from the Events table to undo test file changes.
+pointer.execute("DELETE FROM Events");
 # End of file
