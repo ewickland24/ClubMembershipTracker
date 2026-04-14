@@ -18,14 +18,14 @@ https://mariadb.com/docs/connectors/mariadb-connector-python/install
 3: Start MariaDB server program.
 4: Connect to server via command line as "root" (admin).
 // Here's where these instructions actually starts to be helpful.
-5: Create Database. We should eventually choose a more standard name than "test".
-CREATE DATABASE test;
+5: Create Database.
+CREATE DATABASE ClubDB;
 
 6: Create non-root user "SE1DB". I think I used:
-CREATE USER IF NOT EXISTS SE1DB@ IDENTIFIED BY 'TemporaryAuthentication';
+CREATE USER IF NOT EXISTS SE1DB IDENTIFIED BY 'TemporaryAuthentication';
 (Remember, the "help" command is extremely useful in MariaDB, in case there's a typo here or you need "localhost" in there somewhere)
 7 Give non-root user privileges for our database.
-GRANT ALL PRIVILEGES test.* to SE1DB
+GRANT ALL PRIVILEGES ON ClubDB.* to SE1DB
 // At this point we probably don't need the MariaDB admin account anymore. I think.
 // Eventually we will want to tighten up the database permissions on the SE1DB account to make it less capable of harming the database.
 */
