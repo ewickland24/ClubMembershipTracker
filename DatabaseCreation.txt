@@ -1,0 +1,117 @@
+// MariaDB Database and Tables Creation File
+// Author: Mr. Redacted
+//
+// Notes: MariaDB is an open-source fork of mySQL created by the original developers after Oracle acquired mySQL.
+// It should be effectively equivalent to mySQL, but more free and it's "already installed" on my system rather
+// than "installation conflicts with operating system components".
+// 
+// Helpful Resources:
+// https://mariadb.com/docs/connectors/mariadb-connector-python
+
+/*
+General MariaDB installation steps:
+1: Install MariaDB
+2: Install Python-MariaDB Connector
+I don't run Windows, so good luck.
+https://mariadb.com/docs/connectors/mariadb-connector-python/install
+
+3: Start MariaDB server program.
+4: Connect to server via command line as "root" (admin).
+// Here's where these instructions actually starts to be helpful.
+5: Create Database. We should eventually choose a more standard name than "test".
+CREATE DATABASE test;
+
+6: Create non-root user "SE1DB". I think I used:
+CREATE USER IF NOT EXISTS SE1DB@ IDENTIFIED BY 'TemporaryAuthentication';
+(Remember, the "help" command is extremely useful in MariaDB, in case there's a typo here or you need "localhost" in there somewhere)
+7 Give non-root user privileges for our database.
+GRANT ALL PRIVILEGES test.* to SE1DB
+// At this point we probably don't need the MariaDB admin account anymore. I think.
+// Eventually we will want to tighten up the database permissions on the SE1DB account to make it less capable of harming the database.
+*/
+
+// MariaDB Service Startup:
+// Kali Linux: 
+systemctl status mariadb
+sudo systemctl start mariadb
+
+// Other helpful code pieces:
+
+delete from Events; // clears entire Events table without removing the table itself.
+
+//////////////////////////////////////////////////////////////////
+// Table creation statements in valid creation order.
+// Since I was the one writing the database, I decided to take the more-normalized approach to the Dues table(s).
+// It wouldn't take me too long to convert it back if needed.
+
+CREATE TABLE Members (
+	memberID INTEGER AUTO_INCREMENT PRIMARY KEY,
+	phone VARCHAR(15),
+	email VARCHAR(64),
+	permission TINYINT NOT NULL,
+	clubJoinDay DATETIME,
+	lastLogin DATETIME,
+	accountFlagged BOOLEAN DEFAULT FALSE
+	);
+	
+CREATE TABLE Logins (
+	memberID INTEGER PRIMARY KEY,
+	userName VARCHAR(32) NOT NULL,
+	passwordHash CHAR(66) NOT NULL,
+	isActive BOOLEAN DEFAULT TRUE,
+	CONSTRAINT login_memberID_fk FOREIGN KEY (memberID) REFERENCES Members (memberID) ON DELETE CASCADE
+	);
+
+CREATE TABLE Events (
+	eventID INTEGER AUTO_INCREMENT PRIMARY KEY,
+	name VARCHAR(64),
+	location VARCHAR(64),
+	description VARCHAR(256),
+	startTime DATETIME,
+	endTime DATETIME
+	);
+
+CREATE TABLE Attendance (
+	memberID INTEGER,
+	eventID INTEGER,
+	attended BOOLEAN DEFAULT FALSE,
+	CONSTRAINT attendance_pk PRIMARY KEY (memberID, eventID),
+	CONSTRAINT attend_memberID_fk FOREIGN KEY (memberID) REFERENCES Members (memberID) ON DELETE CASCADE,
+	CONSTRAINT attend_eventID_fk FOREIGN KEY (eventID) REFERENCES Events (eventID) ON DELETE CASCADE
+	);
+
+CREATE TABLE Dues (
+	dueID INTEGER AUTO_INCREMENT PRIMARY KEY,
+	dueDate DATETIME,
+	dueAmount DECIMAL
+	);
+	
+CREATE TABLE DuesHistory (
+	dueID INTEGER,
+	memberID INTEGER,
+	paid BOOLEAN DEFAULT FALSE,
+	CONSTRAINT dueHist_dueID_fk FOREIGN KEY (dueID) REFERENCES Dues (dueID) ON DELETE CASCADE,
+	CONSTRAINT dueHist_memberID_fk FOREIGN KEY (memberID) REFERENCES Members (memberID) ON DELETE CASCADE,
+	CONSTRAINT duesHistory_pk PRIMARY KEY (memberID, dueID)
+	);
+
+// Display tables
+
+show tables;
+show columns from Members;
+show columns from Logins;
+show columns from Events;
+show columns from Attendance;
+show columns from Dues;
+show columns from DuesHistory;
+
+// Use to rapidly clear tables to test changes to above SQL code:
+
+DROP TABLE DuesHistory;
+DROP TABLE Dues;
+DROP TABLE Attendance;
+DROP TABLE Events;
+DROP TABLE Logins;
+DROP TABLE Members;
+
+// End of file
