@@ -32,7 +32,7 @@ data = ("testEvent", "nowhere", "Creating this event is the occasion for celebra
 # Think of it like the printf() function in C code. "sql" is the main string, and "values" is a tuple containing the things to be substituted for
 # all the "?" in the "sql" string.
 # It's a void function, so you have to get things like SELECT statement output separately.
-pointer.execute(sql, values); 
+pointer.execute(sql, data); 
 
 # This loads the result of the SELECT function to be accessible by the next line of code. If no results from SELECT, returns null.
 pointer.execute("SELECT * FROM Events");
