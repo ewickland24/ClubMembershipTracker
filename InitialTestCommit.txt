@@ -1,2 +1,0 @@
-Hello world!
-I am changing this file on the database branch.
