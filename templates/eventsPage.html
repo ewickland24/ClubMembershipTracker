@@ -1,0 +1,34 @@
+{% extends "baseTemplate.html" %}
+{% block title %}Events{% endblock%}
+{% block header %}
+<h1 class="text-center">Events</h1>
+{% endblock %}
+{% block content %}
+
+{% for c in range(eventRows) %}
+<div class="row text-center d-flex justify-content-center mb-4">
+	  <div class="col-sm-5">
+		<div class="card">
+		  <div class="card-body">
+			<h5 class="card-title">My Event {{1+2*c}}</h5>
+			<p class="card-text">Explaining the event!</p>
+			<p class="card-text">April 15, 2026</p>
+			<a href="#" class="btn btn-primary">Sign Up</a>
+		  </div>
+		</div>
+	  </div>
+	  {% if 2*c+1 < eventNum %}
+	  <div class="col-sm-5">
+		<div class="card">
+		  <div class="card-body">
+			<h5 class="card-title">My Event {{2+2*c}}</h5>
+			<p class="card-text">Explaining the event!</p>
+			<p class="card-text">April 15, 2026</p>
+			<a href="#" class="btn btn-primary">Sign Up</a>
+		  </div>
+		</div>
+	  </div>
+	  {% endif %}
+</div>
+{% endfor %}
+{% endblock %}
