@@ -1,5 +1,5 @@
 from flask import Flask, redirect, url_for, render_template
-import math
+import math, mariadb
 app = Flask(__name__)
 
 
@@ -29,6 +29,38 @@ def admin():
 # Eliana Experiments ============================
 @app.route("/homePage")
 def homePage():
+	
+	# Connecting to the database itseft (Must be downloaded and created first)
+	conn = mariadb.connect(
+		user = "SE1DB",
+		password = "TemporaryAuthentication",
+		host = "localhost",
+		port = 3306,
+		database = "ClubDB")
+
+	# Create cursor object to access database information
+	pointer = conn.cursor()
+
+	# SQL command string.
+	# The "?" characters get replaced by the items in the "data" tuple, next line of code.
+	sql = "insert into Events(name, location, description) values (?,?,?);"
+
+	# Parameters to be substituted for the "?" in the "sql" statement. Doing it this way SHOULD auto-cleanse 
+	# the parameters and help prevent SQL injections.
+	data = ("testEvent", "nowhere", "Creating this event is the occasion for celebration")
+
+	# run sql command with the coresponding data
+	pointer.execute(sql, data); 
+
+	# This loads the result of the SELECT function to be accessible by the next line of code. If no results from SELECT, returns null.
+	pointer.execute("SELECT * FROM Events");
+	# Fetches the first tuple from the previous SELECT statement output, and assigns the tuple values to individual variables.
+	(ID, name, location, desc, n1, n2) = pointer.fetchone()
+	print(desc)
+
+	# Deletes the all entries from the Events table to undo test file changes.
+	pointer.execute("DELETE FROM Events");
+	
 	return render_template("homePage.html");
 
 @app.route("/signIn")
