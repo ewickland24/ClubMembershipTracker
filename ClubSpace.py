@@ -67,9 +67,9 @@ def homePage():
 def signIn():
 	return render_template("signingIn.html");
     
-@app.route("/myProfile")
-def myProfile():
-	return render_template("profilePage.html");
+@app.route("/myProfile/<pic>")
+def myProfile(pic):
+	return render_template("profilePage.html", picture=pic);
 
 # pages for the "Options" dropdown 
 @app.route("/signOut")
