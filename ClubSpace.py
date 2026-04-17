@@ -26,7 +26,7 @@ def admin():
 	return redirect(url_for("login", name="Admin")) #note: making the name="admin" will infinitely redirect to admin
 """
 
-# Eliana Experiments ============================
+# Site Pages ============================
 @app.route("/homePage")
 def homePage():
 	
@@ -69,7 +69,7 @@ def signIn():
     
 @app.route("/myProfile")
 def myProfile():
-	return render_template("profilePage.html"); # how can we get a name in here using the search bar?
+	return render_template("profilePage.html");
 
 # pages for the "Options" dropdown 
 @app.route("/signOut")
