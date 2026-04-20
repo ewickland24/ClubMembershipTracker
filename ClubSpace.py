@@ -29,37 +29,58 @@ def admin():
 # Site Pages ============================
 @app.route("/homePage")
 def homePage():
-	
-	# Connecting to the database itseft (Must be downloaded and created first)
+	return render_template("homePage.html");
+
+@app.route("/signIn")
+def signIn():
+	return render_template("signingIn.html");
+    
+@app.route("/myProfile")
+def myProfile():
+	return render_template("profilePage.html"); # how can we get a name in here using the search bar?
+
+# use to form a DB that can be used for testing
+@app.route("/loadTempDB")
+def loadTempDB():
+	# connect to database
 	conn = mariadb.connect(
 		user = "SE1DB",
 		password = "TemporaryAuthentication",
 		host = "localhost",
 		port = 3306,
 		database = "ClubDB")
-
-	# Create cursor object to access database information
+	
+	# using function to connect to database
 	pointer = conn.cursor()
-
+	
+	# Deletes the all entries from the Events table to undo test file changes.
+	pointer.execute("DELETE FROM Events");
+	
 	# SQL command string.
 	# The "?" characters get replaced by the items in the "data" tuple, next line of code.
-	sql = "insert into Events(name, location, description) values (?,?,?);"
+	sqlEvent = "insert into Events(name, location, description) values (?,?,?);"
 
 	# Parameters to be substituted for the "?" in the "sql" statement. Doing it this way SHOULD auto-cleanse 
 	# the parameters and help prevent SQL injections.
-	data = ("testEvent", "nowhere", "Creating this event is the occasion for celebration")
-
+	dataEventA = ("Opening Party", "ASFCACFS", "Creating this event is the occasion for celebration.")
+	dataEventB = ("Get Together", "LH 1302", "Talk about the future of the club.")
+	dataEventC = ("Debate Time", "C10101", "Who is correct? Who is wrong?")
+	dataEventD = ("The Event Of All Time", "Clock Tower", "Bing Bong goes the clock tower!")
+	dataEventE = ("testEvent", "nowhere", "Creating this event is the occasion for celebration")
+	
 	# run sql command with the coresponding data
-	pointer.execute(sql, data); 
+	pointer.execute(sqlEvent, dataEventA);
+	pointer.execute(sqlEvent, dataEventB);
+	pointer.execute(sqlEvent, dataEventC);
+	pointer.execute(sqlEvent, dataEventD);
+	pointer.execute(sqlEvent, dataEventE);
 
 	# This loads the result of the SELECT function to be accessible by the next line of code. If no results from SELECT, returns null.
-	pointer.execute("SELECT * FROM Events");
+	# pointer.execute("SELECT * FROM Events");
+	
 	# Fetches the first tuple from the previous SELECT statement output, and assigns the tuple values to individual variables.
-	(ID, name, location, desc, n1, n2) = pointer.fetchone()
-	print(desc)
-
-	# Deletes the all entries from the Events table to undo test file changes.
-	pointer.execute("DELETE FROM Events");
+	# (ID, name, location, desc, n1, n2) = pointer.fetchone()
+	# print(desc)
 	
 	return render_template("homePage.html");
 
@@ -93,16 +114,35 @@ def myProfile():
 def signOut():
 	return "    YOU ARE SIGNED OUT. (Sort of.) (Not really.)";
     
-@app.route("/eventsPage<num>")
-def eventsPage(num):
-	return render_template("eventsPage.html", eventNum=int(num), eventRows=int(math.ceil(int(num)/2)));
+@app.route("/eventsPage")
+def eventsPage():
+	
+	conn = mariadb.connect(
+		user = "SE1DB",
+		password = "TemporaryAuthentication",
+		host = "localhost",
+		port = 3306,
+		database = "ClubDB")
+	
+	pointer = conn.cursor()
+	
+	# optain all event info and store into eventData
+	pointer.execute("SELECT * FROM Events")
+	rows = pointer.fetchall()
+	
+	pointer.close()
+	conn.close()
+	
+	return render_template("eventsPage.html", daRows=rows, eventNum=len(rows), eventRows=int(math.ceil(len(rows)/2)));
     
 @app.route("/aVeryHungryDoor...")
 def door3():
 	return "<h1>OM NOM NOM NOM</h1><pre>\n\n\n...\n\n\n<pre><h4>*burp*<h4>";
 #================================================
 
+
+
+
 if __name__ == "__main__":
 	app.run(debug=True) #dynamically update while in debug mode
 
-#DataGrip & JetBrains AI :( / SQLWorkbench
