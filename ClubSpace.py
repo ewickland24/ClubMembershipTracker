@@ -2,6 +2,8 @@ from flask import Flask, redirect, url_for, render_template, request
 import math, mariadb
 app = Flask(__name__)
 
+# The first entry in the database, which should be the Admin account, uses the value 1 for MemberID.
+# As a result, -1 is available for us to use as the sentinel value, rather than using null variables.
 coolVar = -1
 """ Old code
 @app.route("/<name>")
