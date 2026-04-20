@@ -1,8 +1,147 @@
 {% extends "baseTemplate.html" %}
 {% block title %}Profile{% endblock%}
-{% block header %}You{% endblock %}
+{% block header %}<h1 class="text-center mb-3">⁙You⁙</h1>{% endblock %}
 {% block content %}
-<p>Hello {{content}}!</p>
+<section>
+	<div class= "text-center">
+	<img src="{{ url_for('static', filename='profileImages/' + picture + '.png') }}" class="rounded-circle"
+	style="width: 150px; height: 150px; object-fit: cover" alt="ProfilePNG">
+	</div>
+	<div class="text-center">
+		<!-- Button trigger modal for picture display -->
+		<button type="button" class="btn mt-2" data-toggle="modal" data-target="#profilePictureModal">
+		Edit Profile Photo
+		</button>
+	</div>
+	<!-- Modal holding profile picture options -->
+		<div class="modal fade" id="profilePictureModal" tabindex="-1" aria-labelledby="profPicModLabel" aria-hidden="true">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h2 class="modal-title fs-5" id="profilePictureModalLabel">Choose your profile photo</h2>
+						<button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<div class="modal-body text-center">
+						<div class="btn-group" role="group" aria-label="Basic example">
+							<button type="button" class="btn">
+								<img src="{{ url_for('static', filename='profileImages/badger.png') }}" class="rounded-circle"
+								style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+							</button>
+							<button type="button" class="btn">
+								<img src="{{ url_for('static', filename='profileImages/bear.png') }}" class="rounded-circle"
+								style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+							</button>
+							<button type="button" class="btn">
+								<img src="{{ url_for('static', filename='profileImages/betaFish.png') }}" class="rounded-circle"
+								style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+							</button>
+						</div>
+						<div class= "btn-group" role="group" aria-label="StillBasic example">
+							<button type="button" class="btn">
+								<img src="{{ url_for('static', filename='profileImages/clownFish.png') }}" class="rounded-circle"
+								style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+							</button>
+							<button type="button" class="btn">
+								<img src="{{ url_for('static', filename='profileImages/deer.png') }}" class="rounded-circle"
+								style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+							</button>
+							<button type="button" class="btn">
+								<img src="{{ url_for('static', filename='profileImages/fox.png') }}" class="rounded-circle"
+								style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+							</button>
+						</div>
+						<div class="btn-group" role="group" aria-label="Basic example">
+							<button type="button" class="btn">
+								<img src="{{ url_for('static', filename='profileImages/hedgehog.png') }}" class="rounded-circle"
+								style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+							</button>
+							<button type="button" class="btn">
+								<img src="{{ url_for('static', filename='profileImages/owl.png') }}" class="rounded-circle"
+								style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+							</button>
+							<button type="button" class="btn">
+								<img src="{{ url_for('static', filename='profileImages/rabbit.png') }}" class="rounded-circle"
+								style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+							</button>
+						</div>
+						<div class="btn-group" role="group" aria-label="Basic example">
+							<button type="button" class="btn">
+								<img src="{{ url_for('static', filename='profileImages/squirrel.png') }}" class="rounded-circle"
+								style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+							</button>
+							<button type="button" class="btn">
+								<img src="{{ url_for('static', filename='profileImages/stoat.png') }}" class="rounded-circle"
+								style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+							</button>
+							<button type="button" class="btn">
+								<img src="{{ url_for('static', filename='profileImages/trout.png')}}" class="rounded-circle"
+								style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+							</button>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+						<button type="button" class="btn btn-primary">Save changes</button>
+					</div>
+				</div>
+			</div>
+		</div>
+</section>
+
+<section>
+	<div class= "text-center mt-5">
+		<h4>Your Upcoming Events</h4>
+		<ul class="list-group list-group-horizontal justify-content-center mb-5">
+			<li class="list-group-item">
+				<div class="card">
+					<div class="card-body">
+						<h5 class="card-title">My Event</h5>
+						<p class="card-text">Explaining the event!</p>
+						<p class="card-text">April 15, 2026</p>
+						<a href="#" class="btn btn-primary">View Event</a>
+					</div>
+				</div>
+			</li>
+		  <li class="list-group-item">
+			<div class="card">
+				<div class="card-body">
+					<h5 class="card-title">My Event</h5>
+					<p class="card-text">Explaining the event!</p>
+					<p class="card-text">April 15, 2026</p>
+					<a href="#" class="btn btn-primary">View Event</a>
+				</div>
+			</div>
+		  </li>
+		  <li class="list-group-item">Another event.</li>
+		</ul>
+	</div>
+</section>
+
+<section>
+	<div class= "text-center mb-5">
+		<h4>Active Dues</h4>
+		<ul class="list-group list-group-horizontal justify-content-center">
+		  <li class="list-group-item">An item</li>
+		  <li class="list-group-item">A second item</li>
+		  <li class="list-group-item">A third item</li>
+		</ul>
+	</div>
+</section>
+
+<section>
+	<div class= "text-center mb-5">
+		<h4>Past Events Attended</h4>
+		<ul class="list-group list-group-horizontal justify-content-center">
+		  <li class="list-group-item">An item</li>
+		  <li class="list-group-item">A second item</li>
+		  <li class="list-group-item">A third item</li>
+		</ul>
+		<!--adds a break line for a little more padding at the bottom-->
+		<br></br>
+	</div>
+</section>
+
+<!--<p>Hello {{content}}!</p>
 		{% for x in peopleNames %}
 			{% if x == content %}
 				<p>Welcome back!</p>
@@ -11,5 +150,5 @@
 		{% if content == "there" %}
 			<p>Isn't that so cool?</p>
 		{% endif %}
-		<p>{{var}}</p>
+		<p>{{var}}</p>-->
 {% endblock %}

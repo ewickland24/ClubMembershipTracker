@@ -2,7 +2,7 @@ from flask import Flask, redirect, url_for, render_template
 import math, mariadb
 app = Flask(__name__)
 
-
+coolVar = 2525
 """ Old code
 @app.route("/<name>")
 def home(name):
@@ -26,7 +26,7 @@ def admin():
 	return redirect(url_for("login", name="Admin")) #note: making the name="admin" will infinitely redirect to admin
 """
 
-
+# Site Pages ============================
 @app.route("/homePage")
 def homePage():
 	return render_template("homePage.html");
@@ -82,21 +82,37 @@ def loadTempDB():
 	# (ID, name, location, desc, n1, n2) = pointer.fetchone()
 	# print(desc)
 	
-	# displaying/obtaining specific information
-	# pointer.execute("SELECT * FROM Events")
-	# rows = pointer.fetchall()
-	# print(f'{len(rows)}')
-	# for row in rows:
-	# 	print(f"ID: {row[0]}, Name: {row[1]}")
-	
-	# commiting all changes within function to database
-	conn.commit()
-	
-	# using function to close connection to database
-	pointer.close()
-	conn.close()
-	
-	return redirect(url_for("signIn"));
+	return render_template("homePage.html");
+
+@app.route("/signIn")
+def signIn():
+	return render_template("signingIn.html");
+    
+@app.route("/myProfile")
+def myProfile():
+    '''conn = mariadb.connect(
+        user = "SE1DB",
+        password = "TemporaryAuthentication",
+        host = "localhost",
+        port = 3306,
+        database = "ClubDB")
+    
+    pointer = conn.cursor()
+    
+    pointer.execute("SELECT * from Members where memberID = " + str(coolVar))
+    memberInfo = pointer.fetchone()'''
+    memberInfo = [2525, "yeah", "Bob", 5, "stoat"]
+    profilePic = memberInfo[4]
+    
+    '''pointer.close()
+    conn.close()'''
+    
+    return render_template("profilePage.html", picture=profilePic);
+
+# pages for the "Options" dropdown 
+@app.route("/signOut")
+def signOut():
+	return "    YOU ARE SIGNED OUT. (Sort of.) (Not really.)";
     
 @app.route("/eventsPage")
 def eventsPage():
