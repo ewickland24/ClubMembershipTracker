@@ -2,7 +2,7 @@ from flask import Flask, redirect, url_for, render_template
 import math, mariadb
 app = Flask(__name__)
 
-
+coolVar = 2525
 """ Old code
 @app.route("/<name>")
 def home(name):
@@ -67,9 +67,26 @@ def homePage():
 def signIn():
 	return render_template("signingIn.html");
     
-@app.route("/myProfile/<pic>")
-def myProfile(pic):
-	return render_template("profilePage.html", picture=pic);
+@app.route("/myProfile")
+def myProfile():
+    '''conn = mariadb.connect(
+        user = "SE1DB",
+        password = "TemporaryAuthentication",
+        host = "localhost",
+        port = 3306,
+        database = "ClubDB")
+    
+    pointer = conn.cursor()
+    
+    pointer.execute("SELECT * from Members where memberID = " + str(coolVar))
+    memberInfo = pointer.fetchone()'''
+    memberInfo = [2525, "yeah", "Bob", 5, "stoat"]
+    profilePic = memberInfo[4]
+    
+    '''pointer.close()
+    conn.close()'''
+    
+    return render_template("profilePage.html", picture=profilePic);
 
 # pages for the "Options" dropdown 
 @app.route("/signOut")
