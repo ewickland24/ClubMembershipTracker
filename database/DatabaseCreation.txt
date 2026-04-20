@@ -51,9 +51,11 @@ CREATE TABLE Members (
 	permission TINYINT NOT NULL,
 	clubJoinDay DATETIME,
 	lastLogin DATETIME,
-	accountFlagged BOOLEAN DEFAULT FALSE
+	accountFlagged BOOLEAN DEFAULT FALSE,
+	memberPhoto VARCHAR(31)
 	);
-	
+INSERT INTO Members(permission, memberPhoto) VALUES (3, "drZheng");
+
 CREATE TABLE Logins (
 	memberID INTEGER PRIMARY KEY,
 	userName VARCHAR(32) NOT NULL,
@@ -61,6 +63,7 @@ CREATE TABLE Logins (
 	isActive BOOLEAN DEFAULT TRUE,
 	CONSTRAINT login_memberID_fk FOREIGN KEY (memberID) REFERENCES Members (memberID) ON DELETE CASCADE
 	);
+INSERT INTO Logins(memberID, userName, passwordHash, isActive) VALUES (1, 'Administrator', 'testing', TRUE);
 
 CREATE TABLE Events (
 	eventID INTEGER AUTO_INCREMENT PRIMARY KEY,
