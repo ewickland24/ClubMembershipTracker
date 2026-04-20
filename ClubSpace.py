@@ -34,10 +34,6 @@ def homePage():
 @app.route("/signIn")
 def signIn():
 	return render_template("signingIn.html");
-    
-@app.route("/myProfile")
-def myProfile():
-	return render_template("profilePage.html"); # how can we get a name in here using the search bar?
 
 # use to form a DB that can be used for testing
 @app.route("/loadTempDB")
@@ -80,13 +76,26 @@ def loadTempDB():
 	
 	# Fetches the first tuple from the previous SELECT statement output, and assigns the tuple values to individual variables.
 	# (ID, name, location, desc, n1, n2) = pointer.fetchone()
+		
+	# Fetches the first tuple from the previous SELECT statement output, and assigns the tuple values to individual variables.
+	# (ID, name, location, desc, n1, n2) = pointer.fetchone()
 	# print(desc)
 	
-	return render_template("homePage.html");
-
-@app.route("/signIn")
-def signIn():
-	return render_template("signingIn.html");
+	# displaying/obtaining specific information
+	# pointer.execute("SELECT * FROM Events")
+	# rows = pointer.fetchall()
+	# print(f'{len(rows)}')
+	# for row in rows:
+	# 	print(f"ID: {row[0]}, Name: {row[1]}")
+	
+	# commiting all changes within function to database
+	conn.commit()
+	
+	# using function to close connection to database
+	pointer.close()
+	conn.close()
+	
+	return redirect(url_for("signIn"));
     
 @app.route("/myProfile")
 def myProfile():
