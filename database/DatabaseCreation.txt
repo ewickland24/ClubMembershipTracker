@@ -43,21 +43,23 @@ delete from Events; // clears entire Events table without removing the table its
 // Table creation statements in valid creation order.
 // Since I was the one writing the database, I decided to take the more-normalized approach to the Dues table(s).
 // It wouldn't take me too long to convert it back if needed.
+//
+// Now also puts in the admin account.
 
 CREATE TABLE Members (
-	memberID INTEGER AUTO_INCREMENT PRIMARY KEY,
+	memberID INTEGER UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 	phone VARCHAR(15),
 	email VARCHAR(64),
 	permission TINYINT NOT NULL,
 	clubJoinDay DATETIME,
 	lastLogin DATETIME,
 	accountFlagged BOOLEAN DEFAULT FALSE,
-	memberPhoto VARCHAR(31)
+	memberPhoto VARCHAR(15)
 	);
 INSERT INTO Members(permission, memberPhoto) VALUES (3, "drZheng");
-
+	
 CREATE TABLE Logins (
-	memberID INTEGER PRIMARY KEY,
+	memberID INTEGER UNSIGNED PRIMARY KEY,
 	userName VARCHAR(32) NOT NULL,
 	passwordHash CHAR(66) NOT NULL,
 	isActive BOOLEAN DEFAULT TRUE,
@@ -75,7 +77,7 @@ CREATE TABLE Events (
 	);
 
 CREATE TABLE Attendance (
-	memberID INTEGER,
+	memberID INTEGER UNSIGNED,
 	eventID INTEGER,
 	attended BOOLEAN DEFAULT FALSE,
 	CONSTRAINT attendance_pk PRIMARY KEY (memberID, eventID),
@@ -91,7 +93,7 @@ CREATE TABLE Dues (
 	
 CREATE TABLE DuesHistory (
 	dueID INTEGER,
-	memberID INTEGER,
+	memberID INTEGER UNSIGNED,
 	paid BOOLEAN DEFAULT FALSE,
 	CONSTRAINT dueHist_dueID_fk FOREIGN KEY (dueID) REFERENCES Dues (dueID) ON DELETE CASCADE,
 	CONSTRAINT dueHist_memberID_fk FOREIGN KEY (memberID) REFERENCES Members (memberID) ON DELETE CASCADE,
