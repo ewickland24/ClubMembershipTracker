@@ -33,7 +33,7 @@ def admin():
 def homePage():
 	global coolVar
 	if coolVar == -1:
-		print("Nice try!")
+		#print("Nice try!")
 		return redirect(url_for('signIn'))
 	return render_template("homePage.html");
 
@@ -41,7 +41,7 @@ def homePage():
 def signIn():
 	global coolVar
 	if coolVar != -1:
-		print("Already signed in!")
+		#print("Already signed in!")
 		return redirect(url_for('homePage'))
 	error = None
 	if request.method == 'POST':
@@ -79,7 +79,7 @@ def signIn():
 def loadTempDB():
 	global coolVar
 	if coolVar == -1:
-		print("Nice try!")
+		#print("Nice try!")
 		return redirect(url_for('signIn'))
 	# connect to database
 	conn = mariadb.connect(
@@ -144,7 +144,7 @@ def loadTempDB():
 def myProfile():
 	global coolVar
 	if coolVar == -1:
-		print("Nice try!")
+		#print("Nice try!")
 		return redirect(url_for('signIn'))
 	'''conn = mariadb.connect(
 		user = "SE1DB",
@@ -176,7 +176,7 @@ def signOut():
 def eventsPage():
 	global coolVar
 	if coolVar == -1:
-		print("Nice try!")
+		#print("Nice try!")
 		return redirect(url_for('signIn'))
 	
 	conn = mariadb.connect(
@@ -199,6 +199,10 @@ def eventsPage():
 	
 @app.route("/aVeryHungryDoor...")
 def door3():
+	global coolVar
+	if coolVar == -1:
+		#print("Nice try!")
+		return redirect(url_for('signIn'))
 	return "<h1>OM NOM NOM NOM</h1><pre>\n\n\n...\n\n\n<pre><h4>*burp*<h4>";
 #================================================
 
