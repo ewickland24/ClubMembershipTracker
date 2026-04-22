@@ -19,70 +19,136 @@
 				<div class="modal-content">
 					<div class="modal-header">
 						<h2 class="modal-title fs-5" id="profilePictureModalLabel">Choose your profile photo</h2>
-						<button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"></button>
 					</div>
-					<div class="modal-body text-center">
-						<div class="btn-group" role="group" aria-label="Basic example">
-							<button type="button" class="btn">
-								<img src="{{ url_for('static', filename='profileImages/badger.png') }}" class="rounded-circle"
-								style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
-							</button>
-							<button type="button" class="btn">
-								<img src="{{ url_for('static', filename='profileImages/bear.png') }}" class="rounded-circle"
-								style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
-							</button>
-							<button type="button" class="btn">
-								<img src="{{ url_for('static', filename='profileImages/betaFish.png') }}" class="rounded-circle"
-								style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
-							</button>
+					<form action="/editProfilePicture" method="POST">
+						<div class="modal-body text-center">
+						<!--Row 1-->
+							<div class="btn-group" role="group" aria-label="Basic example">
+								<input type="radio" class="btn-check" id="badger" name="profilePicOption" value="badger">
+								<label for="badger"><img src="{{ url_for('static', filename='profileImages/badger.png') }}" class="rounded-circle"
+									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+								</label>
+								
+								<input type="radio" id="bear" name="profilePicOption" value="bear">
+								<label for="bear"><img src="{{ url_for('static', filename='profileImages/bear.png') }}" class="rounded-circle"
+									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+								</label>
+								
+								<input type="radio" id="betaFish" name="profilePicOption" value="betaFish">
+								<label for="betaFish"><img src="{{ url_for('static', filename='profileImages/betaFish.png') }}" class="rounded-circle"
+									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+								</label>
+							</div>
+							<!--Row 2-->
+							<div class="btn-group" role="group" aria-label="Basic example">
+								<input type="radio" id="clownFish" name="profilePicOption" value="clownFish">
+								<label for="clownFish"><img src="{{ url_for('static', filename='profileImages/clownFish.png') }}" class="rounded-circle"
+									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+								</label>
+								
+								<input type="radio" id="deer" name="profilePicOption" value="deer">
+								<label for="deer"><img src="{{ url_for('static', filename='profileImages/deer.png') }}" class="rounded-circle"
+									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+								</label>
+								
+								<input type="radio" id="fox" name="profilePicOption" value="fox">
+								<label for="fox"><img src="{{ url_for('static', filename='profileImages/fox.png') }}" class="rounded-circle"
+									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+								</label>
+							</div>
+							<!--Row 3-->
+							<div class="btn-group" role="group" aria-label="Basic example">
+								<input type="radio" id="hedgehog" name="profilePicOption" value="hedgehog">
+								<label for="hedgehog"><img src="{{ url_for('static', filename='profileImages/hedgehog.png') }}" class="rounded-circle"
+									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+								</label>
+								
+								<input type="radio" id="owl" name="profilePicOption" value="owl">
+								<label for="owl"><img src="{{ url_for('static', filename='profileImages/owl.png') }}" class="rounded-circle"
+									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+								</label>
+								
+								<input type="radio" id="rabbit" name="profilePicOption" value="rabbit">
+								<label for="rabbit"><img src="{{ url_for('static', filename='profileImages/rabbit.png') }}" class="rounded-circle"
+									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+								</label>
+							</div>
+							<!--Row 4-->
+							<div class="btn-group" role="group" aria-label="Basic example">
+								<input type="radio" id="squirrel" name="profilePicOption" value="squirrel">
+								<label for="squirrel"><img src="{{ url_for('static', filename='profileImages/squirrel.png') }}" class="rounded-circle"
+									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+								</label>
+								
+								<input type="radio" id="stoat" name="profilePicOption" value="stoat">
+								<label for="stoat"><img src="{{ url_for('static', filename='profileImages/stoat.png') }}" class="rounded-circle"
+									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+								</label>
+								
+								<input type="radio" id="trout" name="profilePicOption" value="trout">
+								<label for="trout"><img src="{{ url_for('static', filename='profileImages/trout.png') }}" class="rounded-circle"
+									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+								</label>
+							</div>
+								<!--
+								<button type="button" class="btn">
+									<img src="{{ url_for('static', filename='profileImages/bear.png') }}" class="rounded-circle"
+									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+								</button>
+								<button type="button" class="btn">
+									<img src="{{ url_for('static', filename='profileImages/betaFish.png') }}" class="rounded-circle"
+									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+								</button>
+							</div>
+							<div class= "btn-group" role="group" aria-label="StillBasic example">
+								<button type="button" class="btn">
+									<img src="{{ url_for('static', filename='profileImages/clownFish.png') }}" class="rounded-circle"
+									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+								</button>
+								<button type="button" class="btn">
+									<img src="{{ url_for('static', filename='profileImages/deer.png') }}" class="rounded-circle"
+									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+								</button>
+								<button type="button" class="btn">
+									<img src="{{ url_for('static', filename='profileImages/fox.png') }}" class="rounded-circle"
+									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+								</button>
+							</div>
+							<div class="btn-group" role="group" aria-label="Basic example">
+								<button type="button" class="btn">
+									<img src="{{ url_for('static', filename='profileImages/hedgehog.png') }}" class="rounded-circle"
+									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+								</button>
+								<button type="button" class="btn">
+									<img src="{{ url_for('static', filename='profileImages/owl.png') }}" class="rounded-circle"
+									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+								</button>
+								<button type="button" class="btn">
+									<img src="{{ url_for('static', filename='profileImages/rabbit.png') }}" class="rounded-circle"
+									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+								</button>
+							</div>
+							<div class="btn-group" role="group" aria-label="Basic example">
+								<button type="button" class="btn">
+									<img src="{{ url_for('static', filename='profileImages/squirrel.png') }}" class="rounded-circle"
+									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+								</button>
+								<button type="button" class="btn">
+									<img src="{{ url_for('static', filename='profileImages/stoat.png') }}" class="rounded-circle"
+									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+								</button>
+								<button type="button" class="btn">
+									<img src="{{ url_for('static', filename='profileImages/trout.png')}}" class="rounded-circle"
+									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
+								</button>
+							</div>
+							-->
 						</div>
-						<div class= "btn-group" role="group" aria-label="StillBasic example">
-							<button type="button" class="btn">
-								<img src="{{ url_for('static', filename='profileImages/clownFish.png') }}" class="rounded-circle"
-								style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
-							</button>
-							<button type="button" class="btn">
-								<img src="{{ url_for('static', filename='profileImages/deer.png') }}" class="rounded-circle"
-								style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
-							</button>
-							<button type="button" class="btn">
-								<img src="{{ url_for('static', filename='profileImages/fox.png') }}" class="rounded-circle"
-								style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
-							</button>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+							<button type="submit" class="btn btn-primary">Save changes</button>
 						</div>
-						<div class="btn-group" role="group" aria-label="Basic example">
-							<button type="button" class="btn">
-								<img src="{{ url_for('static', filename='profileImages/hedgehog.png') }}" class="rounded-circle"
-								style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
-							</button>
-							<button type="button" class="btn">
-								<img src="{{ url_for('static', filename='profileImages/owl.png') }}" class="rounded-circle"
-								style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
-							</button>
-							<button type="button" class="btn">
-								<img src="{{ url_for('static', filename='profileImages/rabbit.png') }}" class="rounded-circle"
-								style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
-							</button>
-						</div>
-						<div class="btn-group" role="group" aria-label="Basic example">
-							<button type="button" class="btn">
-								<img src="{{ url_for('static', filename='profileImages/squirrel.png') }}" class="rounded-circle"
-								style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
-							</button>
-							<button type="button" class="btn">
-								<img src="{{ url_for('static', filename='profileImages/stoat.png') }}" class="rounded-circle"
-								style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
-							</button>
-							<button type="button" class="btn">
-								<img src="{{ url_for('static', filename='profileImages/trout.png')}}" class="rounded-circle"
-								style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
-							</button>
-						</div>
-					</div>
-					<div class="modal-footer">
-						<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-						<button type="button" class="btn btn-primary">Save changes</button>
-					</div>
+					</form>
 				</div>
 			</div>
 		</div>

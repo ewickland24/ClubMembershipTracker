@@ -5,6 +5,8 @@ app = Flask(__name__)
 # The first entry in the database, which should be the Admin account, uses the value 1 for MemberID.
 # As a result, -1 is available for us to use as the sentinel value, rather than using null variables.
 coolVar = -1
+memberInfo = [2525, "yeah", "Bob", 5, "stoat"]
+
 """ Old code
 @app.route("/<name>")
 def home(name):
@@ -142,14 +144,37 @@ def myProfile():
     
     pointer.execute("SELECT * from Members where memberID = " + str(coolVar))
     memberInfo = pointer.fetchone()'''
-    memberInfo = [2525, "yeah", "Bob", 5, "stoat"]
+    #memberInfo = [2525, "yeah", "Bob", 5, "stoat"]
     profilePic = memberInfo[4]
     
     '''pointer.close()
     conn.close()'''
     
     return render_template("profilePage.html", picture=profilePic);
-
+    
+@app.route("/editProfilePicture", methods=["POST"])
+def editProfilePicture():
+    '''conn = mariadb.connect(
+        user = "SE1DB",
+        password = "TemporaryAuthentication",
+        host = "localhost",
+        port = 3306,
+        database = "ClubDB")
+    
+    pointer = conn.cursor()
+    
+    pointer.execute("SELECT * from Members where memberID = " + str(coolVar))
+    memberInfo = pointer.fetchone()'''
+    #memberInfo = [2525, "yeah", "Bob", 5, "stoat"]
+    selectedPic = request.form['profilePicOption']
+    memberInfo[4] = str(selectedPic)
+    
+    '''pointer.close()
+    conn.close()'''
+    
+    return redirect(url_for("myProfile"));
+    
+    
 # pages for the "Options" dropdown 
 @app.route("/signOut")
 def signOut():
