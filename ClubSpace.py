@@ -69,68 +69,6 @@ def signIn():
 	# return render_template('signingIn.html', error=error)
 	return render_template("signingIn.html")
 
-# use to form a DB that can be used for testing
-@app.route("/loadTempDB")
-def loadTempDB():
-	# connect to database
-	conn = mariadb.connect(
-		user = "SE1DB",
-		password = "TemporaryAuthentication",
-		host = "localhost",
-		port = 3306,
-		database = "ClubDB")
-	
-	# using function to connect to database
-	pointer = conn.cursor()
-	
-	# Deletes the all entries from the Events table to undo test file changes.
-	pointer.execute("DELETE FROM Events");
-	
-	# SQL command string.
-	# The "?" characters get replaced by the items in the "data" tuple, next line of code.
-	sqlEvent = "insert into Events(name, location, description) values (?,?,?);"
-
-	# Parameters to be substituted for the "?" in the "sql" statement. Doing it this way SHOULD auto-cleanse 
-	# the parameters and help prevent SQL injections.
-	dataEventA = ("Opening Party", "ASFCACFS", "Creating this event is the occasion for celebration.")
-	dataEventB = ("Get Together", "LH 1302", "Talk about the future of the club.")
-	dataEventC = ("Debate Time", "C10101", "Who is correct? Who is wrong?")
-	dataEventD = ("The Event Of All Time", "Clock Tower", "Bing Bong goes the clock tower!")
-	dataEventE = ("testEvent", "nowhere", "Creating this event is the occasion for celebration")
-	
-	# run sql command with the coresponding data
-	pointer.execute(sqlEvent, dataEventA);
-	pointer.execute(sqlEvent, dataEventB);
-	pointer.execute(sqlEvent, dataEventC);
-	pointer.execute(sqlEvent, dataEventD);
-	pointer.execute(sqlEvent, dataEventE);
-
-	# This loads the result of the SELECT function to be accessible by the next line of code. If no results from SELECT, returns null.
-	# pointer.execute("SELECT * FROM Events");
-	
-	# Fetches the first tuple from the previous SELECT statement output, and assigns the tuple values to individual variables.
-	# (ID, name, location, desc, n1, n2) = pointer.fetchone()
-		
-	# Fetches the first tuple from the previous SELECT statement output, and assigns the tuple values to individual variables.
-	# (ID, name, location, desc, n1, n2) = pointer.fetchone()
-	# print(desc)
-	
-	# displaying/obtaining specific information
-	# pointer.execute("SELECT * FROM Events")
-	# rows = pointer.fetchall()
-	# print(f'{len(rows)}')
-	# for row in rows:
-	# 	print(f"ID: {row[0]}, Name: {row[1]}")
-	
-	# commiting all changes within function to database
-	conn.commit()
-	
-	# using function to close connection to database
-	pointer.close()
-	conn.close()
-	
-	return redirect(url_for("signIn"));
-    
 @app.route("/myProfile")
 def myProfile():
     '''conn = mariadb.connect(
@@ -179,6 +117,93 @@ def editProfilePicture():
 @app.route("/signOut")
 def signOut():
 	return "    YOU ARE SIGNED OUT. (Sort of.) (Not really.)";
+
+
+# use to form a DB that can be used for testing
+@app.route("/loadTempDB")
+def loadTempDB():
+	# connect to database
+	conn = mariadb.connect(
+		user = "SE1DB",
+		password = "TemporaryAuthentication",
+		host = "localhost",
+		port = 3306,
+		database = "ClubDB")
+	
+	# using function to connect to database
+	pointer = conn.cursor()
+	
+	# Deletes the all entries from the Events table to undo test file changes.
+	pointer.execute("DELETE FROM Events");
+	pointer.execute("DELETE FROM Logins");
+	pointer.execute("DELETE FROM Members");
+	
+	# SQL command string.
+	# The "?" characters get replaced by the items in the "data" tuple, next line of code.
+	sqlEvent = "insert into Events(name, location, description) values (?,?,?);"
+	sqlMembers = "insert into Members(phone, email, permission, accountFlagged) values (?,?,?,?);"
+	sqlLogins = "insert into Logins(memberID, userName, passwordHash, isActive) values (?,?,?,?);"
+	
+	# Parameters to be substituted for the "?" in the "sql" statement. Doing it this way SHOULD auto-cleanse 
+	# the parameters and help prevent SQL injections.
+	dataEventA = ("Opening Party", "ASFCACFS", "Creating this event is the occasion for celebration.")
+	dataEventB = ("Get Together", "LH 1302", "Talk about the future of the club.")
+	dataEventC = ("Debate Time", "C10101", "Who is correct? Who is wrong?")
+	dataEventD = ("The Event Of All Time", "Clock Tower", "Bing Bong goes the clock tower!")
+	dataEventE = ("testEvent", "nowhere", "Creating this event is the occasion for celebration")
+	
+	dataMemberA = ("214-556-9020", "MrMays@letourneau.edu", 1, False)
+	dataMemberB = ("(332)-293-8501", "MsWickland@letourneau.edu", 1, False)
+	dataMemberC = ("931225738989", "MrHall@letourneau.edu", 2, False)
+	dataMemberD = ("1(933)-232-2783", "DrZheng@letourneau.edu", 3, False)
+
+	# run sql commands with the coresponding data
+	pointer.execute(sqlEvent, dataEventA);
+	pointer.execute(sqlEvent, dataEventB);
+	pointer.execute(sqlEvent, dataEventC);
+	pointer.execute(sqlEvent, dataEventD);
+	pointer.execute(sqlEvent, dataEventE);
+	
+	pointer.execute(sqlMembers, dataMemberA);
+	pointer.execute(sqlMembers, dataMemberB);
+	pointer.execute(sqlMembers, dataMemberC);
+	pointer.execute(sqlMembers, dataMemberD);
+	
+	pointer.execute("select * from Members")
+	daMems = pointer.fetchall()
+	
+	dataLoginsA = (daMems[0][0], "NoahM", "passwordA", True)
+	dataLoginsB = (daMems[1][0], "ElianaW", "passwordB", True)
+	dataLoginsC = (daMems[2][0], "TitusH", "passwordC", True)
+	dataLoginsD = (daMems[3][0], "DrZhengDaAdmin", "passwordD", True)
+	
+	pointer.execute(sqlLogins, dataLoginsA);
+	pointer.execute(sqlLogins, dataLoginsB);
+	pointer.execute(sqlLogins, dataLoginsC);
+	pointer.execute(sqlLogins, dataLoginsD);
+
+	# This loads the result of the SELECT function to be accessible by the next line of code. If no results from SELECT, returns null.
+	# pointer.execute("SELECT * FROM Events");
+	
+	# Fetches the first tuple from the previous SELECT statement output, and assigns the tuple values to individual variables.
+	# (ID, name, location, desc, n1, n2) = pointer.fetchone()
+	# print(desc)
+	
+	# displaying/obtaining specific information
+	# pointer.execute("SELECT * FROM Events")
+	# rows = pointer.fetchall()
+	# print(f'{len(rows)}')
+	# for row in rows:
+	# 	print(f"ID: {row[0]}, Name: {row[1]}")
+	
+	# commiting all changes within function to database
+	conn.commit()
+	
+	# using function to close connection to database
+	pointer.close()
+	conn.close()
+	
+	return redirect(url_for("signIn"));
     
 @app.route("/eventsPage")
 def eventsPage():
