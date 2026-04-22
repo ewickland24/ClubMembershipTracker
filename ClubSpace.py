@@ -1,12 +1,14 @@
-from flask import Flask, redirect, url_for, render_template
+from flask import Flask, redirect, url_for, render_template, request
 import math, mariadb
 app = Flask(__name__)
 
-coolVar = 2525
+# The first entry in the database, which should be the Admin account, uses the value 1 for MemberID.
+# As a result, -1 is available for us to use as the sentinel value, rather than using null variables.
+coolVar = -1
 """ Old code
 @app.route("/<name>")
 def home(name):
-	return render_template("index.html", content=name, peopleNames=["Titus", "Noah", "Eliana"], var=25)
+	return render_template("index.html", content=name, peopleNames=["Mr. Redacted", "Noah", "Eliana"], var=25)
 
 @app.route("/login")
 def guestLogin():
@@ -31,9 +33,39 @@ def admin():
 def homePage():
 	return render_template("homePage.html");
 
-@app.route("/signIn")
+@app.route("/signIn", methods=['POST', 'GET'])
 def signIn():
-	return render_template("signingIn.html");
+	global coolVar
+	error = None
+	if request.method == 'POST':
+		uname = request.form['username']
+		pword = request.form['password']
+		
+		conn = mariadb.connect(
+			user = "SE1DB",
+			password = "TemporaryAuthentication",
+			host = "localhost",
+			port = 3306,
+			database = "ClubDB")
+		pointer = conn.cursor()
+		
+		pointer.execute("SELECT * FROM Logins WHERE userName = ? AND passwordHash = ? AND isActive = ?;", (uname, pword, True))
+		result = pointer.fetchone()
+		pointer.close()
+		conn.close()
+		print(result)
+		if (result == None):
+			error = 'Invalid username or password'
+		else:
+			(memberID, t1, t2, t3) = result
+			coolVar = memberID
+			return redirect(url_for('homePage'))
+
+	# the code below is executed if the request method
+	# was GET or the credentials were invalid
+	
+	# return render_template('signingIn.html', error=error)
+	return render_template("signingIn.html")
 
 # use to form a DB that can be used for testing
 @app.route("/loadTempDB")
