@@ -134,6 +134,7 @@ def loadTempDB():
 	pointer = conn.cursor()
 	
 	# Deletes the all entries from the Events table to undo test file changes.
+	pointer.execute("DELETE FROM Attendance");
 	pointer.execute("DELETE FROM Events");
 	pointer.execute("DELETE FROM Logins");
 	pointer.execute("DELETE FROM Members");
@@ -141,7 +142,7 @@ def loadTempDB():
 	# SQL command string.
 	# The "?" characters get replaced by the items in the "data" tuple, next line of code.
 	sqlEvent = "insert into Events(name, location, description) values (?,?,?);"
-	sqlMembers = "insert into Members(phone, email, permission, accountFlagged) values (?,?,?,?);"
+	sqlMembers = "insert into Members(phone, email, permission, accountFlagged, memberPhoto) values (?,?,?,?,?);"
 	sqlLogins = "insert into Logins(memberID, userName, passwordHash, isActive) values (?,?,?,?);"
 	
 	# Parameters to be substituted for the "?" in the "sql" statement. Doing it this way SHOULD auto-cleanse 
@@ -152,10 +153,10 @@ def loadTempDB():
 	dataEventD = ("The Event Of All Time", "Clock Tower", "Bing Bong goes the clock tower!")
 	dataEventE = ("testEvent", "nowhere", "Creating this event is the occasion for celebration")
 	
-	dataMemberA = ("214-556-9020", "MrMays@letourneau.edu", 1, False)
-	dataMemberB = ("(332)-293-8501", "MsWickland@letourneau.edu", 1, False)
-	dataMemberC = ("931225738989", "MrHall@letourneau.edu", 2, False)
-	dataMemberD = ("1(933)-232-2783", "DrZheng@letourneau.edu", 3, False)
+	dataMemberA = ("214-556-9020", "MrMays@letourneau.edu", 1, False, "stoat")
+	dataMemberB = ("(332)-293-8501", "MsWickland@letourneau.edu", 1, False, "rabbit")
+	dataMemberC = ("931225738989", "MrHall@letourneau.edu", 2, False, "hedgehog")
+	dataMemberD = ("1(933)-232-2783", "DrZheng@letourneau.edu", 3, False, "drZheng")
 
 	# run sql commands with the coresponding data
 	pointer.execute(sqlEvent, dataEventA);
@@ -181,20 +182,6 @@ def loadTempDB():
 	pointer.execute(sqlLogins, dataLoginsB);
 	pointer.execute(sqlLogins, dataLoginsC);
 	pointer.execute(sqlLogins, dataLoginsD);
-
-	# This loads the result of the SELECT function to be accessible by the next line of code. If no results from SELECT, returns null.
-	# pointer.execute("SELECT * FROM Events");
-	
-	# Fetches the first tuple from the previous SELECT statement output, and assigns the tuple values to individual variables.
-	# (ID, name, location, desc, n1, n2) = pointer.fetchone()
-	# print(desc)
-	
-	# displaying/obtaining specific information
-	# pointer.execute("SELECT * FROM Events")
-	# rows = pointer.fetchall()
-	# print(f'{len(rows)}')
-	# for row in rows:
-	# 	print(f"ID: {row[0]}, Name: {row[1]}")
 	
 	# commiting all changes within function to database
 	conn.commit()
@@ -225,7 +212,68 @@ def eventsPage():
 	conn.close()
 	
 	return render_template("eventsPage.html", daRows=rows, eventNum=len(rows), eventRows=int(math.ceil(len(rows)/2)));
-    
+
+@app.route("/loadEvent<eventNum>")
+def goToEventPage(eventNum):
+	
+	conn = mariadb.connect(
+		user = "SE1DB",
+		password = "TemporaryAuthentication",
+		host = "localhost",
+		port = 3306,
+		database = "ClubDB")
+	
+	pointer = conn.cursor()
+	
+	# optain all event info and store into eventData
+	pointer.execute("SELECT * FROM Events")
+	daEvent = pointer.fetchall()
+	evID, evName, evLocation, evDiscription, evStart, evStop = daEvent[int(eventNum)]
+	
+	pointer.execute("select * from Attendance where memberID = " + str(coolVar) + " and eventID = " + str(evID))
+	isSignedUp = pointer.fetchone()
+	if (isSignedUp == None):
+		isSignedUp = False
+	else:
+		isSignedUp = True
+	
+	pointer.execute("SELECT Members.memberPhoto, Logins.userName, Members.phone, Members.email FROM Attendance JOIN Members ON Attendance.memberID = Members.memberID JOIN Logins ON Members.memberID = Logins.memberID WHERE Attendance.eventID = " + str(evID))
+	
+	signedInMembers = pointer.fetchall()
+	print(signedInMembers)
+	pointer.close()
+	conn.close()
+	
+	return render_template("eventDetails.html", memNum = len(signedInMembers), availableMembers = signedInMembers, signUp = isSignedUp, eventNumber = eventNum, eventIdentity = evID, eventName = evName, eventWhere = evLocation, eventWhat = evDiscription, eventWhen = evStart);
+
+@app.route("/eventSignUp/<evID>/<evNum>/<amISignedUp>")
+def eventSignUp(evID, evNum, amISignedUp):
+	
+	conn = mariadb.connect(
+		user = "SE1DB",
+		password = "TemporaryAuthentication",
+		host = "localhost",
+		port = 3306,
+		database = "ClubDB")
+	
+	pointer = conn.cursor()
+	print(amISignedUp);
+	if(amISignedUp == "False"):
+		print("signing up")
+		sqlEventSignUp = "insert into Attendance(memberID, eventID, attended) values (?,?,?);"
+		pointer.execute(sqlEventSignUp, [coolVar, evID, False])
+	elif(amISignedUp == "True"):
+		print("signing away")
+		pointer.execute("DELETE FROM Attendance where memberID = " + str(coolVar) + " and eventID = " + str(evID) + ";");
+	print(coolVar)
+	print(evID)
+	conn.commit()
+	
+	pointer.close()
+	conn.close()
+	
+	return redirect(url_for("goToEventPage", eventNum = evNum))
+	
 @app.route("/aVeryHungryDoor...")
 def door3():
 	return "<h1>OM NOM NOM NOM</h1><pre>\n\n\n...\n\n\n<pre><h4>*burp*<h4>";
