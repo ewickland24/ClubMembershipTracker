@@ -7,37 +7,21 @@ app = Flask(__name__)
 coolVar = -1
 memberInfo = [2525, "yeah", "Bob", 5, "stoat"]
 
-""" Old code
-@app.route("/<name>")
-def home(name):
-	return render_template("index.html", content=name, peopleNames=["Mr. Redacted", "Noah", "Eliana"], var=25)
-
-@app.route("/login")
-def guestLogin():
-	return redirect(url_for("login", name="Guest"))
-
-@app.route("/login<name>")
-def login(name):
-	return f"Hello {name}!"
-
-@app.route("/signinHome")
-def signingInHome():
-	return redirect(url_for("guestLogin"));
-
-@app.route("/admin/")
-def admin():
-	#if (admin): allow admin page. Otherwise, redirect
-	return redirect(url_for("login", name="Admin")) #note: making the name="admin" will infinitely redirect to admin
-"""
-
 # Site Pages ============================
 @app.route("/homePage")
 def homePage():
+	global coolVar
+	if coolVar == -1:
+		#print("Nice try!")
+		return redirect(url_for('signIn'))
 	return render_template("homePage.html");
 
 @app.route("/signIn", methods=['POST', 'GET'])
 def signIn():
 	global coolVar
+	if coolVar != -1:
+		#print("Already signed in!")
+		return redirect(url_for('homePage'))
 	error = None
 	if request.method == 'POST':
 		uname = request.form['username']
@@ -71,24 +55,29 @@ def signIn():
 
 @app.route("/myProfile")
 def myProfile():
-    '''conn = mariadb.connect(
-        user = "SE1DB",
-        password = "TemporaryAuthentication",
-        host = "localhost",
-        port = 3306,
-        database = "ClubDB")
-    
-    pointer = conn.cursor()
-    
-    pointer.execute("SELECT * from Members where memberID = " + str(coolVar))
-    memberInfo = pointer.fetchone()'''
-    #memberInfo = [2525, "yeah", "Bob", 5, "stoat"]
-    profilePic = memberInfo[4]
-    
-    '''pointer.close()
-    conn.close()'''
-    
-    return render_template("profilePage.html", picture=profilePic);
+	global coolVar
+	if coolVar == -1:
+		#print("Nice try!")
+		return redirect(url_for('signIn'))
+	'''conn = mariadb.connect(
+		user = "SE1DB",
+		password = "TemporaryAuthentication",
+		host = "localhost",
+		port = 3306,
+		database = "ClubDB")
+	
+	pointer = conn.cursor()
+	
+	pointer.execute("SELECT * from Members where memberID = " + str(coolVar))
+	memberInfo = pointer.fetchone()'''
+	#memberInfo = [2525, "yeah", "Bob", 5, "stoat"]
+	profilePic = memberInfo[4]
+	
+	'''pointer.close()
+	conn.close()'''
+	
+	return render_template("profilePage.html", picture=profilePic);
+
     
 @app.route("/editProfilePicture", methods=["POST"])
 def editProfilePicture():
@@ -111,17 +100,14 @@ def editProfilePicture():
     conn.close()'''
     
     return redirect(url_for("myProfile"));
-    
-    
-# pages for the "Options" dropdown 
-@app.route("/signOut")
-def signOut():
-	return "    YOU ARE SIGNED OUT. (Sort of.) (Not really.)";
-
 
 # use to form a DB that can be used for testing
 @app.route("/loadTempDB")
 def loadTempDB():
+	global coolVar
+	if coolVar == -1:
+		#print("Nice try!")
+		return redirect(url_for('signIn'))
 	# connect to database
 	conn = mariadb.connect(
 		user = "SE1DB",
@@ -191,9 +177,21 @@ def loadTempDB():
 	conn.close()
 	
 	return redirect(url_for("signIn"));
-    
+
+
+# pages for the "Options" dropdown 
+@app.route("/signOut")
+def signOut():
+	global coolVar
+	coolVar = -1
+	return redirect(url_for("signIn"));
+	
 @app.route("/eventsPage")
 def eventsPage():
+	global coolVar
+	if coolVar == -1:
+		#print("Nice try!")
+		return redirect(url_for('signIn'))
 	
 	conn = mariadb.connect(
 		user = "SE1DB",
@@ -276,6 +274,10 @@ def eventSignUp(evID, evNum, amISignedUp):
 	
 @app.route("/aVeryHungryDoor...")
 def door3():
+	global coolVar
+	if coolVar == -1:
+		#print("Nice try!")
+		return redirect(url_for('signIn'))
 	return "<h1>OM NOM NOM NOM</h1><pre>\n\n\n...\n\n\n<pre><h4>*burp*<h4>";
 #================================================
 
@@ -284,4 +286,3 @@ def door3():
 
 if __name__ == "__main__":
 	app.run(debug=True) #dynamically update while in debug mode
-
