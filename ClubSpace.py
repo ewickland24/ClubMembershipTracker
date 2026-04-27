@@ -5,7 +5,6 @@ app = Flask(__name__)
 # The first entry in the database, which should be the Admin account, uses the value 1 for MemberID.
 # As a result, -1 is available for us to use as the sentinel value, rather than using null variables.
 coolVar = -1
-memberInfo = [2525, "yeah", "Bob", 5, "stoat"]
 
 # Site Pages ============================
 @app.route("/homePage")
@@ -59,7 +58,7 @@ def myProfile():
 	if coolVar == -1:
 		#print("Nice try!")
 		return redirect(url_for('signIn'))
-	'''conn = mariadb.connect(
+	conn = mariadb.connect(
 		user = "SE1DB",
 		password = "TemporaryAuthentication",
 		host = "localhost",
@@ -69,19 +68,19 @@ def myProfile():
 	pointer = conn.cursor()
 	
 	pointer.execute("SELECT * from Members where memberID = " + str(coolVar))
-	memberInfo = pointer.fetchone()'''
-	#memberInfo = [2525, "yeah", "Bob", 5, "stoat"]
-	profilePic = memberInfo[4]
+	memberInfo = pointer.fetchone()
+	profilePic = memberInfo[7]
 	
-	'''pointer.close()
-	conn.close()'''
+	pointer.close()
+	conn.close()
 	
 	return render_template("profilePage.html", picture=profilePic);
 
     
 @app.route("/editProfilePicture", methods=["POST"])
 def editProfilePicture():
-    '''conn = mariadb.connect(
+    # connect to the database
+    conn = mariadb.connect(
         user = "SE1DB",
         password = "TemporaryAuthentication",
         host = "localhost",
@@ -90,24 +89,27 @@ def editProfilePicture():
     
     pointer = conn.cursor()
     
-    pointer.execute("SELECT * from Members where memberID = " + str(coolVar))
-    memberInfo = pointer.fetchone()'''
-    #memberInfo = [2525, "yeah", "Bob", 5, "stoat"]
+    # set new profile photo
+    #pointer.execute("SELECT * from Members where memberID = " + str(coolVar))
+    #memberInfo = pointer.fetchone()
     selectedPic = request.form['profilePicOption']
-    memberInfo[4] = str(selectedPic)
+    print("----------------------" + str(coolVar) + "----------------------")
+    pointer.execute("UPDATE Members SET memberPhoto = ? WHERE memberID = ?", (str(selectedPic), coolVar))
+    print("HEY HEY HEY HEY HEY " + selectedPic)
+    #memberInfo[7] = str(selectedPic)
     
-    '''pointer.close()
-    conn.close()'''
+    # commit the change to the database
+    conn.commit()
     
+    pointer.close()
+    conn.close()
+    
+    # reload the profile page so new picture apprears
     return redirect(url_for("myProfile"));
 
 # use to form a DB that can be used for testing
 @app.route("/loadTempDB")
 def loadTempDB():
-	global coolVar
-	if coolVar == -1:
-		#print("Nice try!")
-		return redirect(url_for('signIn'))
 	# connect to database
 	conn = mariadb.connect(
 		user = "SE1DB",
@@ -139,10 +141,10 @@ def loadTempDB():
 	dataEventD = ("The Event Of All Time", "Clock Tower", "Bing Bong goes the clock tower!")
 	dataEventE = ("testEvent", "nowhere", "Creating this event is the occasion for celebration")
 	
-	dataMemberA = ("214-556-9020", "MrMays@letourneau.edu", 1, False, "stoat")
-	dataMemberB = ("(332)-293-8501", "MsWickland@letourneau.edu", 1, False, "rabbit")
-	dataMemberC = ("931225738989", "MrHall@letourneau.edu", 2, False, "hedgehog")
-	dataMemberD = ("1(933)-232-2783", "DrZheng@letourneau.edu", 3, False, "drZheng")
+	dataMemberA = ("214-556-9020", "MrMays@letourneau.edu", 1, False, "stoat.png")
+	dataMemberB = ("(332)-293-8501", "MsWickland@letourneau.edu", 1, False, "rabbit.png")
+	dataMemberC = ("931225738989", "MrHall@letourneau.edu", 2, False, "hedgehog.png")
+	dataMemberD = ("1(933)-232-2783", "DrZheng@letourneau.edu", 3, False, "drZheng.png")
 
 	# run sql commands with the coresponding data
 	pointer.execute(sqlEvent, dataEventA);

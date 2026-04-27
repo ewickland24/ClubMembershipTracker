@@ -5,7 +5,7 @@
 <!-- profile picture selection-->
 <section>
 	<div class= "text-center">
-	<img src="{{ url_for('static', filename='profileImages/' + picture + '.png') }}" class="rounded-circle"
+	<img src="{{ url_for('static', filename='profileImages/' + picture) }}" class="rounded-circle"
 	style="width: 150px; height: 150px; object-fit: cover" alt="ProfilePNG">
 	</div>
 	<div class="text-center">
@@ -25,68 +25,68 @@
 						<div class="modal-body text-center">
 						<!--Row 1-->
 							<div class="btn-group" role="group" aria-label="Basic example">
-								<input type="radio" class="btn-check" id="badger" name="profilePicOption" value="badger">
+								<input type="radio" class="btn-check" id="badger" name="profilePicOption" value="badger.png">
 								<label for="badger"><img src="{{ url_for('static', filename='profileImages/badger.png') }}" class="rounded-circle"
 									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
 								</label>
 								
-								<input type="radio" id="bear" name="profilePicOption" value="bear">
+								<input type="radio" id="bear" name="profilePicOption" value="bear.png">
 								<label for="bear"><img src="{{ url_for('static', filename='profileImages/bear.png') }}" class="rounded-circle"
 									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
 								</label>
 								
-								<input type="radio" id="betaFish" name="profilePicOption" value="betaFish">
+								<input type="radio" id="betaFish" name="profilePicOption" value="betaFish.png">
 								<label for="betaFish"><img src="{{ url_for('static', filename='profileImages/betaFish.png') }}" class="rounded-circle"
 									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
 								</label>
 							</div>
 							<!--Row 2-->
 							<div class="btn-group" role="group" aria-label="Basic example">
-								<input type="radio" id="clownFish" name="profilePicOption" value="clownFish">
+								<input type="radio" id="clownFish" name="profilePicOption" value="clownFish.png">
 								<label for="clownFish"><img src="{{ url_for('static', filename='profileImages/clownFish.png') }}" class="rounded-circle"
 									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
 								</label>
 								
-								<input type="radio" id="deer" name="profilePicOption" value="deer">
+								<input type="radio" id="deer" name="profilePicOption" value="deer.png">
 								<label for="deer"><img src="{{ url_for('static', filename='profileImages/deer.png') }}" class="rounded-circle"
 									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
 								</label>
 								
-								<input type="radio" id="fox" name="profilePicOption" value="fox">
+								<input type="radio" id="fox" name="profilePicOption" value="fox.png">
 								<label for="fox"><img src="{{ url_for('static', filename='profileImages/fox.png') }}" class="rounded-circle"
 									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
 								</label>
 							</div>
 							<!--Row 3-->
 							<div class="btn-group" role="group" aria-label="Basic example">
-								<input type="radio" id="hedgehog" name="profilePicOption" value="hedgehog">
+								<input type="radio" id="hedgehog" name="profilePicOption" value="hedgehog.png">
 								<label for="hedgehog"><img src="{{ url_for('static', filename='profileImages/hedgehog.png') }}" class="rounded-circle"
 									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
 								</label>
 								
-								<input type="radio" id="owl" name="profilePicOption" value="owl">
+								<input type="radio" id="owl" name="profilePicOption" value="owl.png">
 								<label for="owl"><img src="{{ url_for('static', filename='profileImages/owl.png') }}" class="rounded-circle"
 									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
 								</label>
 								
-								<input type="radio" id="rabbit" name="profilePicOption" value="rabbit">
+								<input type="radio" id="rabbit" name="profilePicOption" value="rabbit.png">
 								<label for="rabbit"><img src="{{ url_for('static', filename='profileImages/rabbit.png') }}" class="rounded-circle"
 									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
 								</label>
 							</div>
 							<!--Row 4-->
 							<div class="btn-group" role="group" aria-label="Basic example">
-								<input type="radio" id="squirrel" name="profilePicOption" value="squirrel">
+								<input type="radio" id="squirrel" name="profilePicOption" value="squirrel.png">
 								<label for="squirrel"><img src="{{ url_for('static', filename='profileImages/squirrel.png') }}" class="rounded-circle"
 									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
 								</label>
 								
-								<input type="radio" id="stoat" name="profilePicOption" value="stoat">
+								<input type="radio" id="stoat" name="profilePicOption" value="stoat.png">
 								<label for="stoat"><img src="{{ url_for('static', filename='profileImages/stoat.png') }}" class="rounded-circle"
 									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
 								</label>
 								
-								<input type="radio" id="trout" name="profilePicOption" value="trout">
+								<input type="radio" id="trout" name="profilePicOption" value="trout.png">
 								<label for="trout"><img src="{{ url_for('static', filename='profileImages/trout.png') }}" class="rounded-circle"
 									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
 								</label>
@@ -106,6 +106,66 @@
 <section>
 	<div class= "text-center mt-5">
 		<h4>Your Upcoming Events</h4>
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<style>
+		div.scrollmenu {
+		  background-color: #333;
+		  overflow: auto;
+		  white-space: nowrap;
+		}
+
+		div.scrollmenu a {
+		  display: inline-block;
+		  color: white;
+		  text-align: center;
+		  padding: 14px;
+		  max-width = 100px
+		  text-decoration: none;
+		}
+
+		div.scrollmenu a:hover {
+		  background-color: #444;
+		}
+		</style>
+		</head>
+		<body>
+
+		<div class="scrollmenu">
+		  <div class="card">
+			<div class="card-body">
+				<h5 class="card-title">My Event</h5>
+					<p class="card-text">Explaining the event!</p>
+					<p class="card-text">April 15, 2026</p>
+					<a href="#" class="btn btn-primary">View Event</a>
+			</div>
+		  </div>
+		  <a href="#news">News</a>
+		  <a href="#contact">Contact</a>
+		  <a href="#about">About</a>
+		  <a href="#support">Support</a>
+		  <a href="#blog">Blog</a>
+		  <a href="#home">Home</a>
+		  <a href="#news">News</a>
+		  <a href="#contact">Contact</a>
+		  <a href="#about">About</a>
+		  <a href="#support">Support</a>
+		  <a href="#blog">Blog</a>
+		  <a href="#home">Home</a>
+		  <a href="#news">News</a>
+		  <a href="#contact">Contact</a>
+		  <a href="#about">About</a>
+		  <a href="#support">Support</a>
+		  <a href="#blog">Blog</a>
+		  <a href="#home">Home</a>
+		  <a href="#news">News</a>
+		  <a href="#contact">Contact</a>
+		  <a href="#about">About</a>
+		  <a href="#support">Support</a>
+		  <a href="#blog">Blog</a>
+		</div>
+
+		</body>
+
 		<ul class="list-group list-group-horizontal justify-content-center mb-5">
 			<li class="list-group-item">
 				<div class="card">
