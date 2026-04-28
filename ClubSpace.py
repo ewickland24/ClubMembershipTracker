@@ -66,15 +66,39 @@ def myProfile():
 		database = "ClubDB")
 	
 	pointer = conn.cursor()
-	
+    
+	# get username
+	pointer.execute("SELECT * from Logins where memberID = " + str(coolVar))
+	loginInfo = pointer.fetchone()
+	userName = loginInfo[1]
+    
+    # get profile picture
 	pointer.execute("SELECT * from Members where memberID = " + str(coolVar))
 	memberInfo = pointer.fetchone()
 	profilePic = memberInfo[7]
+    
+    # get events that user is signed up for
+	pointer.execute("SELECT * FROM Events INNER JOIN Attendance ON Events.eventID = Attendance.eventID WHERE Attendance.memberID = " + str(coolVar) + " AND Attendance.attended = 0")
+	userUpcomingEvents = pointer.fetchall()
+	if userUpcomingEvents is None:
+		userUpcomingEvents = []
+
+	# get user's active dues
+	pointer.execute("SELECT * FROM DuesHistory WHERE memberID = ? AND paid = ?", (str(coolVar), 0))
+	userActiveDues = pointer.fetchall()
+	if userActiveDues == None:
+		userActiveDues = []
 	
+    # get past events that user attended (DOES NOT CHECK THE DATE)
+	pointer.execute("SELECT * FROM Events INNER JOIN Attendance ON Events.eventID = Attendance.eventID WHERE Attendance.memberID = " + str(coolVar) + " AND Attendance.attended = 1")
+	userAttendedEvents = pointer.fetchall()
+	if userAttendedEvents is None:
+		userAttendedEvents = []
+	#userAttendedEvents = []
 	pointer.close()
 	conn.close()
 	
-	return render_template("profilePage.html", picture=profilePic);
+	return render_template("profilePage.html", username=userName, picture=profilePic, daRows=userUpcomingEvents, eventNum=len(userUpcomingEvents), eventRows=int(math.ceil(len(userUpcomingEvents)/2)), duesRows = userActiveDues, numDues = len(userActiveDues), activeDuesRows=int(math.ceil(len(userActiveDues)/2)), deeseRows=userAttendedEvents, eventNum2=len(userAttendedEvents), attendedEventRows=int(math.ceil(len(userAttendedEvents)/2)));
 
     
 @app.route("/editProfilePicture", methods=["POST"])
@@ -90,13 +114,8 @@ def editProfilePicture():
     pointer = conn.cursor()
     
     # set new profile photo
-    #pointer.execute("SELECT * from Members where memberID = " + str(coolVar))
-    #memberInfo = pointer.fetchone()
     selectedPic = request.form['profilePicOption']
-    print("----------------------" + str(coolVar) + "----------------------")
     pointer.execute("UPDATE Members SET memberPhoto = ? WHERE memberID = ?", (str(selectedPic), coolVar))
-    print("HEY HEY HEY HEY HEY " + selectedPic)
-    #memberInfo[7] = str(selectedPic)
     
     # commit the change to the database
     conn.commit()
@@ -142,7 +161,7 @@ def loadTempDB():
 	dataEventE = ("testEvent", "nowhere", "Creating this event is the occasion for celebration")
 	
 	dataMemberA = ("214-556-9020", "MrMays@letourneau.edu", 1, False, "stoat.png")
-	dataMemberB = ("(332)-293-8501", "MsWickland@letourneau.edu", 1, False, "rabbit.png")
+	dataMemberB = ("(332)-293-8501", "MsWickland@letourneau.edu", 1, False, "owl.png")
 	dataMemberC = ("931225738989", "MrHall@letourneau.edu", 2, False, "hedgehog.png")
 	dataMemberD = ("1(933)-232-2783", "DrZheng@letourneau.edu", 3, False, "drZheng.png")
 
