@@ -5,9 +5,18 @@
 <!-- profile picture selection-->
 <section>
 	<div class= "text-center">
+	<!--Account status display-->
+	{% if status != 0 %}
+		<div class="alert alert-danger" role="alert">
+			<i class="bi bi-exclamation-triangle-fill"></i>
+			<strong>ACCOUNT SUSPENDED</strong>
+			<i class="bi bi-exclamation-triangle-fill"></i>
+		</div>
+	{% endif %}
+	
+	<!--Profile picture-->
 	<img src="{{ url_for('static', filename='profileImages/' + picture) }}" class="rounded-circle"
 	style="width: 150px; height: 150px; object-fit: cover" alt="ProfilePNG">
-	</div>
 	<div class="text-center">
 		<!-- Button trigger modal for picture display -->
 		<button type="button" class="btn mt-2" data-toggle="modal" data-target="#profilePictureModal">

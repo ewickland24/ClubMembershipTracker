@@ -13,7 +13,31 @@ def homePage():
 	if coolVar == -1:
 		#print("Nice try!")
 		return redirect(url_for('signIn'))
-	return render_template("homePage.html");
+	clubName = "Woodland Appreciation Club"
+	herourl = "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=2560&auto=format&fit=crop"
+	clubDescr = "We are a humble club that is completely fictitious and exists only in the imaginations of the people presenting this website to you.\nImagine if YOUR awesome club was here instead!"
+	other = "Visit the Events page to see what's happening in the Woodland Appreciation Club! You can sign up for events there.\nVisit the Profile page to see your account status, view what event you've signed up for, see your active club dues, and view past events you've attended."
+	
+	conn = mariadb.connect(
+		user = "SE1DB",
+		password = "TemporaryAuthentication",
+		host = "localhost",
+		port = 3306,
+		database = "ClubDB")
+	
+	pointer = conn.cursor()
+    
+    # get username
+	pointer.execute("SELECT * from Logins where memberID = " + str(coolVar))
+	loginInfo = pointer.fetchone()
+	userName = loginInfo[1]
+    
+    # get profile picture
+	pointer.execute("SELECT * from Members where memberID = " + str(coolVar))
+	memberInfo = pointer.fetchone()
+	miniPic = memberInfo[7]
+    
+	return render_template("homePage.html", username=userName, picture=miniPic, clubname=clubName, heroURL=herourl, description=clubDescr, helpfulInstructions = other);
 
 @app.route("/signIn", methods=['POST', 'GET'])
 def signIn():
@@ -71,11 +95,14 @@ def myProfile():
 	pointer.execute("SELECT * from Logins where memberID = " + str(coolVar))
 	loginInfo = pointer.fetchone()
 	userName = loginInfo[1]
-    
-    # get profile picture
+	
+	# get profile picture
 	pointer.execute("SELECT * from Members where memberID = " + str(coolVar))
 	memberInfo = pointer.fetchone()
 	profilePic = memberInfo[7]
+    
+    # get profile status
+	accntStatus = memberInfo[6]
     
     # get events that user is signed up for
 	pointer.execute("SELECT * FROM Events INNER JOIN Attendance ON Events.eventID = Attendance.eventID WHERE Attendance.memberID = " + str(coolVar) + " AND Attendance.attended = 0")
@@ -98,7 +125,7 @@ def myProfile():
 	pointer.close()
 	conn.close()
 	
-	return render_template("profilePage.html", username=userName, picture=profilePic, daRows=userUpcomingEvents, eventNum=len(userUpcomingEvents), eventRows=int(math.ceil(len(userUpcomingEvents)/2)), duesRows = userActiveDues, numDues = len(userActiveDues), activeDuesRows=int(math.ceil(len(userActiveDues)/2)), deeseRows=userAttendedEvents, eventNum2=len(userAttendedEvents), attendedEventRows=int(math.ceil(len(userAttendedEvents)/2)));
+	return render_template("profilePage.html", username=userName, picture=profilePic, status=accntStatus, daRows=userUpcomingEvents, eventNum=len(userUpcomingEvents), eventRows=int(math.ceil(len(userUpcomingEvents)/2)), duesRows = userActiveDues, numDues = len(userActiveDues), activeDuesRows=int(math.ceil(len(userActiveDues)/2)), deeseRows=userAttendedEvents, eventNum2=len(userAttendedEvents), attendedEventRows=int(math.ceil(len(userAttendedEvents)/2)));
 
     
 @app.route("/editProfilePicture", methods=["POST"])
@@ -222,15 +249,25 @@ def eventsPage():
 		database = "ClubDB")
 	
 	pointer = conn.cursor()
+    
+    # get username
+	pointer.execute("SELECT * from Logins where memberID = " + str(coolVar))
+	loginInfo = pointer.fetchone()
+	userName = loginInfo[1]
+    
+    # get profile picture
+	pointer.execute("SELECT * from Members where memberID = " + str(coolVar))
+	memberInfo = pointer.fetchone()
+	miniPic = memberInfo[7]
 	
-	# optain all event info and store into eventData
+	# obtain all event info and store into eventData
 	pointer.execute("SELECT * FROM Events")
 	rows = pointer.fetchall()
 	
 	pointer.close()
 	conn.close()
 	
-	return render_template("eventsPage.html", daRows=rows, eventNum=len(rows), eventRows=int(math.ceil(len(rows)/2)));
+	return render_template("eventsPage.html", username=userName, picture=miniPic, daRows=rows, eventNum=len(rows), eventRows=int(math.ceil(len(rows)/2)));
 
 @app.route("/loadEvent<eventNum>")
 def goToEventPage(eventNum):
@@ -244,7 +281,7 @@ def goToEventPage(eventNum):
 	
 	pointer = conn.cursor()
 	
-	# optain all event info and store into eventData
+	# obtain all event info and store into eventData
 	pointer.execute("SELECT * FROM Events")
 	daEvent = pointer.fetchall()
 	evID, evName, evLocation, evDiscription, evStart, evStop = daEvent[int(eventNum)]
@@ -260,10 +297,21 @@ def goToEventPage(eventNum):
 	
 	signedInMembers = pointer.fetchall()
 	print(signedInMembers)
+    
+    # get username
+	pointer.execute("SELECT * from Logins where memberID = " + str(coolVar))
+	loginInfo = pointer.fetchone()
+	userName = loginInfo[1]
+    
+    # get profile picture
+	pointer.execute("SELECT * from Members where memberID = " + str(coolVar))
+	memberInfo = pointer.fetchone()
+	miniPic = memberInfo[7]
+    
 	pointer.close()
 	conn.close()
 	
-	return render_template("eventDetails.html", memNum = len(signedInMembers), availableMembers = signedInMembers, signUp = isSignedUp, eventNumber = eventNum, eventIdentity = evID, eventName = evName, eventWhere = evLocation, eventWhat = evDiscription, eventWhen = evStart);
+	return render_template("eventDetails.html", memNum = len(signedInMembers), availableMembers = signedInMembers, signUp = isSignedUp, eventNumber = eventNum, eventIdentity = evID, eventName = evName, eventWhere = evLocation, eventWhat = evDiscription, eventWhen = evStart, username=userName, picture=miniPic);
 
 @app.route("/eventSignUp/<evID>/<evNum>/<amISignedUp>")
 def eventSignUp(evID, evNum, amISignedUp):
