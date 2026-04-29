@@ -5,42 +5,168 @@
 {% endblock %}
 {% block content %}
 
+{% if perLv == 3 %}
+<section>
+	<div class="d-flex justify-content-center mt-3">
+		<div class="card p-4" style="width: 300px;">
+			<div class="text-center">
+				<div class="row">
+					<div class="col">
+						<!-- Button trigger modal for creating events -->
+						<button type="button"
+								class="btn btn-primary"
+								style="background-color:#3c5096; transition:background-color .2s ease;"
+								onmouseover="this.style.backgroundColor='#0A69C8'"
+								onmouseout="this.style.backgroundColor='#3c5096'"
+								data-toggle="modal"
+								data-target="#createMember">
+							Add Club Member
+						</button>					
+					</div>
+					<div class="col">
+						<!-- Button trigger modal for deleting events -->
+						<button type="button" class="btn btn-secondary" data-toggle="modal" data-target="#removeMember">
+						REMOVE Member
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Modal holding member creation -->
+	<div class="modal fade" id="createMember" tabindex="-1" aria-labelledby="createMember" aria-hidden="true">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h2 class="modal-title fs-5" id="profilePictureModalLabel">New Member Information:</h2>
+				</div>
+				<form action="/addMember" method="POST">
+					<div class="modal-body">
+						<div class="form-group">
+							<label for="newUserName">Username</label>
+							<input name="newUserName" class="form-control" id="newUserName" placeholder="New Username">
+						</div>
+						<div class="form-group">
+							<label for="newPassword">Password</label>
+							<input name="newPassword" class="form-control" id="newPassword" placeholder="Password">
+						</div>
+						<div class="form-group">
+							<label for="newEmail">Email Address</label>
+							<input name="newEmail" class="form-control" id="newEmail" placeholder="newuser@example.com">
+						</div>
+						<div class="form-group">
+							<label for="newPhone">Phone Number</label>
+							<input name="newPhone" class="form-control" id="newPhone" placeholder="xxx-xxx-xxxx">
+						</div>
+				
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+						<button type="submit" class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
+						onmouseover="this.style.backgroundColor='#0A69C8'"
+						onmouseout="this.style.backgroundColor='#3c5096'">Create User</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</section>
+{% endif %}
+
 {% for c in range(rowCount) %}
 <div class="row text-center d-flex justify-content-center mb-4">
-	  <div class="col-sm-5">
+	<div class="col-sm-5">
 		<div class="card">
-		  <div class="card-body">
-			<h5 class="card-title">{{memberRows[2*c][1]}}</h5>
-			<p class="card-text">Phone: {{memberRows[2*c][2]}}</p>
-			<p class="card-text">Email: {{memberRows[2*c][3]}}</p>
-			<p class="card-text">Role: {{memberRows[2*c][4]}}</p>
-			<p class="card-text">Joined: {{memberRows[2*c][5]}}</p>
-			<p class="card-text">Last Seen: {{memberRows[2*c][6]}}</p>
-			<p class="card-text">Flagged: {{memberRows[2*c][7]}}</p>
-			<a href="loadMember{{2*c}}" class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
-							onmouseover="this.style.backgroundColor='#0A69C8'"
-							onmouseout="this.style.backgroundColor='#3c5096'">See Details</a>
-		  </div>
+			<div class="card-body">
+				<h5 class="card-title">{{memberRows[2*c][1]}}</h5>
+				<p class="card-text">Phone: {{memberRows[2*c][2]}}</p>
+				<p class="card-text">Email: {{memberRows[2*c][3]}}</p>
+				<p class="card-text">Role: {{memberRows[2*c][4]}}</p>
+				<p class="card-text">Joined: {{memberRows[2*c][5]}}</p>
+				<p class="card-text">Last Seen: {{memberRows[2*c][6]}}</p>
+				<p class="card-text">Flagged: {{memberRows[2*c][7]}}</p>
+				<a href="loadMember{{2*c}}" class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
+					onmouseover="this.style.backgroundColor='#0A69C8'"
+					onmouseout="this.style.backgroundColor='#3c5096'">See Details</a>
+			</div>
 		</div>
-	  </div>
-	  {% if 2*c+1 < memberNum %}
-	  <div class="col-sm-5">
+	</div>
+	{% if 2*c+1 < memberNum %}
+	<div class="col-sm-5">
 		<div class="card">
-		  <div class="card-body">
-			<h5 class="card-title">{{memberRows[1+2*c][1]}}</h5>
-			<p class="card-text">Phone: {{memberRows[1+2*c][2]}}</p>
-			<p class="card-text">Email: {{memberRows[1+2*c][3]}}</p>
-			<p class="card-text">Role: {{memberRows[1+2*c][4]}}</p>
-			<p class="card-text">Joined: {{memberRows[1+2*c][5]}}</p>
-			<p class="card-text">Last Seen: {{memberRows[1+2*c][6]}}</p>
-			<p class="card-text">Flagged: {{memberRows[1+2*c][7]}}</p>
-			<a href="loadMember{{2*c+1}}" class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
-							onmouseover="this.style.backgroundColor='#0A69C8'"
-							onmouseout="this.style.backgroundColor='#3c5096'">See Details</a>
-		  </div>
+			<div class="card-body">
+				<h5 class="card-title">{{memberRows[1+2*c][1]}}</h5>
+				<p class="card-text">Phone: {{memberRows[1+2*c][2]}}</p>
+				<p class="card-text">Email: {{memberRows[1+2*c][3]}}</p>
+				<p class="card-text">Role: {{memberRows[1+2*c][4]}}</p>
+				<p class="card-text">Joined: {{memberRows[1+2*c][5]}}</p>
+				<p class="card-text">Last Seen: {{memberRows[1+2*c][6]}}</p>
+				<p class="card-text">Flagged: {{memberRows[1+2*c][7]}}</p>
+				<a href="loadMember{{2*c+1}}" class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
+					onmouseover="this.style.backgroundColor='#0A69C8'"
+					onmouseout="this.style.backgroundColor='#3c5096'">See Details</a>
+			</div>
 		</div>
-	  </div>
-	  {% endif %}
+	</div>
+	{% endif %}
 </div>
+
+		
+<!-- Modal holding member removal -->
+<div class="modal fade" id="removeMember" tabindex="-1" aria-labelledby="removeMember" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h2 class="modal-title fs-5" id="profilePictureModalLabel">Remove Member:</h2>
+			</div>
+			<form action="/removeMember" method="POST">
+				<div class="modal-body">
+					<div class="col">
+						<div class="form-group">
+							<label for="memberToRemove">Member To Remove</label>
+							<div style="height: 40px;">
+								<select name="memberToRemove" class="form-control" id="memberToRemove">
+								{% for z in range(flaggedNum) %}
+								  <option>{{flaggedRows[z][1]}}</option>
+								{% endfor %}
+								</select>
+								<script>
+									
+									const memberToRemove = document.getElementById('memberToRemove');
+
+									// When user clicks the dropdown → expand it
+									memberToRemove.addEventListener('mousedown', function () {
+										if ({{flaggedNum}} > 5){
+											this.size = 6;  } // show 6 items max
+										else{
+											this.size = {{flaggedNum}};}
+									});
+
+									// When dropdown loses focus → collapse it
+									memberToRemove.addEventListener('blur', function () {
+										this.size = 1;
+									});
+
+									// When user selects an option → collapse immediately
+									memberToRemove.addEventListener('change', function () {
+										this.size = 1;
+										this.blur();  
+									});
+									
+								</script>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+					<button type="submit" class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
+					onmouseover="this.style.backgroundColor='#0A69C8'"
+					onmouseout="this.style.backgroundColor='#3c5096'">REMOVE Member</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
 {% endfor %}
 {% endblock %}
