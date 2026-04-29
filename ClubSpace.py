@@ -29,12 +29,12 @@ def homePage():
 	pointer = conn.cursor()
     
     # get username
-	pointer.execute("SELECT * from Logins where memberID = " + str(coolVar))
+	pointer.execute("SELECT * FROM Logins WHERE memberID = " + str(coolVar))
 	loginInfo = pointer.fetchone()
 	userName = loginInfo[1]
     
     # get profile picture
-	pointer.execute("SELECT * from Members where memberID = " + str(coolVar))
+	pointer.execute("SELECT * FROM Members WHERE memberID = " + str(coolVar))
 	memberInfo = pointer.fetchone()
 	miniPic = memberInfo[7]
 	permissionLv = int(memberInfo[3])
@@ -102,12 +102,12 @@ def myProfile():
 	pointer = conn.cursor()
     
 	# get username
-	pointer.execute("SELECT * from Logins where memberID = " + str(coolVar))
+	pointer.execute("SELECT * FROM Logins WHERE memberID = " + str(coolVar))
 	loginInfo = pointer.fetchone()
 	userName = loginInfo[1]
 	
 	# get profile picture
-	pointer.execute("SELECT * from Members where memberID = " + str(coolVar))
+	pointer.execute("SELECT * FROM Members WHERE memberID = " + str(coolVar))
 	memberInfo = pointer.fetchone()
 	profilePic = memberInfo[7]
     
@@ -118,7 +118,7 @@ def myProfile():
 	permissionLv = memberInfo[3]
 	
 	# get full list of events
-	pointer.execute("select * from events")
+	pointer.execute("SELECT * FROM Events")
 	allEvents = pointer.fetchall()
 	
     # get events that user is signed up for
@@ -214,9 +214,9 @@ def loadTempDB():
 	
 	# SQL command string.
 	# The "?" characters get replaced by the items in the "data" tuple, next line of code.
-	sqlEvent = "insert into Events(name, location, description, startTime) values (?,?,?,?);"
-	sqlMembers = "insert into Members(phone, email, permission, accountFlagged, memberPhoto) values (?,?,?,?,?);"
-	sqlLogins = "insert into Logins(memberID, userName, passwordHash, isActive) values (?,?,?,?);"
+	sqlEvent = "INSERT INTO Events(name, location, description, startTime) VALUES (?,?,?,?);"
+	sqlMembers = "INSERT INTO Members(phone, email, permission, accountFlagged, memberPhoto) VALUES (?,?,?,?,?);"
+	sqlLogins = "INSERT INTO Logins(memberID, userName, passwordHash, isActive) VALUES (?,?,?,?);"
 	
 	# Parameters to be substituted for the "?" in the "sql" statement. Doing it this way SHOULD auto-cleanse 
 	# the parameters and help prevent SQL injections.
@@ -243,7 +243,7 @@ def loadTempDB():
 	pointer.execute(sqlMembers, dataMemberC);
 	pointer.execute(sqlMembers, dataMemberD);
 	
-	pointer.execute("select * from Members")
+	pointer.execute("SELECT * FROM Members")
 	daMems = pointer.fetchall()
 	
 	dataLoginsA = (daMems[0][0], "NoahM", "passwordA", True)
@@ -300,7 +300,7 @@ def membersPage():
 		return redirect(url_for('homePage'))
 	
 	# get profile picture
-	pointer.execute("SELECT * from Members where memberID = " + str(coolVar))
+	pointer.execute("SELECT * FROM Members WHERE memberID = " + str(coolVar))
 	memberInfo = pointer.fetchone()
 	miniPic = memberInfo[7]
 	permissionLv = int(memberInfo[3])
@@ -331,12 +331,12 @@ def eventsPage():
 	pointer = conn.cursor()
     
     # get username
-	pointer.execute("SELECT * from Logins where memberID = " + str(coolVar))
+	pointer.execute("SELECT * FROM Logins WHERE memberID = " + str(coolVar))
 	loginInfo = pointer.fetchone()
 	userName = loginInfo[1]
     
     # get profile picture
-	pointer.execute("SELECT * from Members where memberID = " + str(coolVar))
+	pointer.execute("SELECT * FROM Members WHERE memberID = " + str(coolVar))
 	memberInfo = pointer.fetchone()
 	miniPic = memberInfo[7]
 	permissionLv = int(memberInfo[3])
@@ -363,7 +363,7 @@ def createNewEvent():
 	
 	pointer = conn.cursor()
 	
-	sqlNewEvent = "insert into Events(name, location, description, startTime) values (?,?,?,?);"
+	sqlNewEvent = "INSERT INTO Events(name, location, description, startTime) VALUES (?,?,?,?);"
 	
 	evMonth = request.form['daEventMonth']
 	
@@ -427,7 +427,7 @@ def deleteEvent():
 	
 	
 	# run sql commands with the coresponding data
-	pointer.execute("delete from Events where name = '" + str(evName) + "'");
+	pointer.execute("DELETE FROM Events WHERE name = '" + str(evName) + "'");
 	
 	# commiting all changes within function to database
 	conn.commit()
@@ -457,7 +457,7 @@ def goToEventPage(eventNum):
 	daEvent = pointer.fetchall()
 	evID, evName, evLocation, evDiscription, evStart, evStop = daEvent[int(eventNum)]
 	
-	pointer.execute("select * from Attendance where memberID = " + str(coolVar) + " and eventID = " + str(evID))
+	pointer.execute("SELECT * FROM Attendance WHERE memberID = " + str(coolVar) + " AND eventID = " + str(evID))
 	isSignedUp = pointer.fetchone()
 	if (isSignedUp == None):
 		isSignedUp = False
@@ -465,13 +465,13 @@ def goToEventPage(eventNum):
 		isSignedUp = True
 	
 	#obtain permissions level
-	pointer.execute("select * from Members where memberID = " + str(coolVar))
+	pointer.execute("SELECT * FROM Members WHERE memberID = " + str(coolVar))
 	memberInfo = pointer.fetchone()
 	miniPic = memberInfo[7]
 	permissionLv = int(memberInfo[3])
 	
 	# get username
-	pointer.execute("SELECT * from Logins where memberID = " + str(coolVar))
+	pointer.execute("SELECT * FROM Logins WHERE memberID = " + str(coolVar))
 	loginInfo = pointer.fetchone()
 	userName = loginInfo[1]
 	
@@ -497,14 +497,14 @@ def takeAttendance(eventID, eventNumber):
 	
 	pointer = conn.cursor()
 	
-	pointer.execute("select Attendance.memberID from Attendance where Attendance.eventID = " + str(eventID))
+	pointer.execute("SELECT Attendance.memberID FROM Attendance WHERE Attendance.eventID = " + str(eventID))
 	attendingMems = pointer.fetchall()
 	for c in range(len(attendingMems)):
 		evAttendance = request.form.get("daCheck" + str(c)) #attendingMems[c][0])
 		if(evAttendance == None):
-			pointer.execute("update Attendance set attended = false where memberID = " + str(attendingMems[c][0]) + " and eventID = " + str(eventID)) 
+			pointer.execute("UPDATE Attendance SET attended = false WHERE memberID = " + str(attendingMems[c][0]) + " AND eventID = " + str(eventID)) 
 		else:
-			pointer.execute("update Attendance set attended = true where memberID = " + str(attendingMems[c][0]) + " and eventID = " + str(eventID))
+			pointer.execute("UPDATE Attendance SET attended = true WHERE memberID = " + str(attendingMems[c][0]) + " AND eventID = " + str(eventID))
 	
 	
 	# commiting all changes within function to database
@@ -528,10 +528,10 @@ def eventSignUp(evID, evNum, amISignedUp):
 	
 	pointer = conn.cursor()
 	if(amISignedUp == "False"):
-		sqlEventSignUp = "insert into Attendance(memberID, eventID, attended) values (?,?,?);"
+		sqlEventSignUp = "INSERT INTO Attendance(memberID, eventID, attended) VALUES (?,?,?);"
 		pointer.execute(sqlEventSignUp, [coolVar, evID, False])
 	elif(amISignedUp == "True"):
-		pointer.execute("DELETE FROM Attendance where memberID = " + str(coolVar) + " and eventID = " + str(evID) + ";");
+		pointer.execute("DELETE FROM Attendance WHERE memberID = " + str(coolVar) + " AND eventID = " + str(evID) + ";");
 	conn.commit()
 	
 	pointer.close()
