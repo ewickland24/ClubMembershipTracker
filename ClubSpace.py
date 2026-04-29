@@ -61,18 +61,26 @@ def signIn():
 		
 		pointer.execute("SELECT * FROM Logins WHERE userName = ? AND passwordHash = ? AND isActive = ?;", (uname, pword, True))
 		result = pointer.fetchone()
-		pointer.close()
-		conn.close()
-		print(result)
+		
 		if (result == None):
-			error = 'Invalid username or password.'
+			error = 'Invalid username or password'
+			pointer.close()
+			conn.close()
+		
 		else:
 			(memberID, t1, t2, t3) = result
 			coolVar = memberID
+			
+			pointer.execute("UPDATE Members SET lastLogin = NOW() WHERE memberID = ?;", (coolVar,))
+			conn.commit()
+			
+			pointer.close()
+			conn.close()
 			return redirect(url_for('homePage'))
 
 	# the code below is executed if the request method
 	# was GET or the credentials were invalid
+	
 	
 	# return render_template('signingIn.html', error=error)
 	return render_template("signingIn.html", ohno = error)
@@ -263,7 +271,44 @@ def signOut():
 	global coolVar
 	coolVar = -1
 	return redirect(url_for("signIn"));
+
+# pointer.execute("SELECT memberID, userName, phone, email, permission, clubJoinDay, lastLogin, accountFlagged, memberPhoto FROM ((SELECT * FROM Members WHERE permission >= ?) NATURAL JOIN Logins)", (-2))
+
+@app.route("/membersPage")
+def membersPage():
+	global coolVar
+	memberID = coolVar
+	print(coolVar)
+	if coolVar == -1:
+		#print("Nice try!")
+		return redirect(url_for('signIn'))
 	
+	conn = mariadb.connect(
+		user = "SE1DB",
+		password = "TemporaryAuthentication",
+		host = "localhost",
+		port = 3306,
+		database = "ClubDB")
+	
+	pointer = conn.cursor()
+	
+	# Validate member permissions
+	pointer.execute("SELECT * FROM Members WHERE memberID = ?;", (coolVar,))
+	#result = pointer.fetchone()
+	if ((pointer.fetchone())[3] <= 1):
+		return redirect(url_for('homePage'))
+	
+		
+		
+	pointer.execute("SELECT memberID, userName, phone, email, permission, clubJoinDay, lastLogin, accountFlagged, memberPhoto FROM (Members NATURAL JOIN Logins)")
+	rows = pointer.fetchall()
+	pointer.close()
+	conn.close()
+	
+	return render_template("membersPage.html", memberRows=rows, memberNum=len(rows), rowCount=int(math.ceil(len(rows)/2)));
+
+
+
 @app.route("/eventsPage")
 def eventsPage():
 	global coolVar
@@ -391,7 +436,10 @@ def deleteEvent():
 	
 @app.route("/loadEvent<eventNum>")
 def goToEventPage(eventNum):
-	
+	global coolVar
+	if coolVar == -1:
+		#print("Nice try!")
+		return redirect(url_for('signIn'))
 	conn = mariadb.connect(
 		user = "SE1DB",
 		password = "TemporaryAuthentication",
