@@ -131,7 +131,7 @@
 						<h5 class="card-title">{{daRows[2*c][1]}}</h5>
 						<p class="card-text">{{daRows[2*c][2]}}</p>
 						<p class="card-text">{{daRows[2*c][4]}}</p>
-						<a href="loadEvent{{upEvNums[2*c]}}" class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
+						<a href="loadEvent{{upEvNums[eventNum - 2*c - 1]}}" class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
 							onmouseover="this.style.backgroundColor='#0A69C8'"
 							onmouseout="this.style.backgroundColor='#3c5096'">See Details</a>
 					  </div>
@@ -144,7 +144,7 @@
 						<h5 class="card-title">{{daRows[1+2*c][1]}}</h5>
 						<p class="card-text">{{daRows[1+2*c][2]}}</p>
 						<p class="card-text">{{daRows[1+2*c][4]}}</p>
-						<a href="loadEvent{{upEvNums[2*c+1]}}" class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
+						<a href="loadEvent{{upEvNums[eventNum - 2*c - 2]}}" class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
 							onmouseover="this.style.backgroundColor='#0A69C8'"
 							onmouseout="this.style.backgroundColor='#3c5096'">See Details</a>
 					  </div>
@@ -220,7 +220,7 @@
 						<h5 class="card-title">{{deeseRows[2*c][1]}}</h5>
 						<p class="card-text">{{deeseRows[2*c][2]}}</p>
 						<p class="card-text">{{deeseRows[2*c][4]}}</p>
-						<a href="loadEvent{{2*c}}" class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
+						<a href="loadEvent{{atEvNums[eventNum2 - 2*c - 1]}}" class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
 							onmouseover="this.style.backgroundColor='#0A69C8'"
 							onmouseout="this.style.backgroundColor='#3c5096'">See Details</a>
 					  </div>
@@ -233,7 +233,7 @@
 						<h5 class="card-title">{{deeseRows[1+2*c][1]}}</h5>
 						<p class="card-text">{{deeseRows[1+2*c][2]}}</p>
 						<p class="card-text">{{deeseRows[1+2*c][4]}}</p>
-						<a href="loadEvent{{2*c+1}}" class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
+						<a href="loadEvent{{atEvNums[eventNum2 - 2*c - 2]}}" class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
 							onmouseover="this.style.backgroundColor='#0A69C8'"
 							onmouseout="this.style.backgroundColor='#3c5096'">See Details</a>
 					  </div>

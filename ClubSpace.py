@@ -149,6 +149,8 @@ def myProfile():
 	if userAttendedEvents is None:
 		userAttendedEvents = []
 	
+	
+	
 	attendedEventNums = ()
 	j = 0
 	
@@ -163,7 +165,7 @@ def myProfile():
 	pointer.close()
 	conn.close()
 	
-	return render_template("profilePage.html", perLv = permissionLv, upEvNums = upcomingEventNums, atEvNums = attendedEventNums, username=userName, picture=profilePic, status=accntStatus, daRows=userUpcomingEvents, eventNum=len(userUpcomingEvents), eventRows=int(math.ceil(len(userUpcomingEvents)/2)), duesRows = userActiveDues, numDues = len(userActiveDues), activeDuesRows=int(math.ceil(len(userActiveDues)/2)), deeseRows=userAttendedEvents, eventNum2=len(userAttendedEvents), attendedEventRows=int(math.ceil(len(userAttendedEvents)/2)));
+	return render_template("profilePage.html", perLv = permissionLv, upEvNums = upcomingEventNums, atEvNums = attendedEventNums, username=userName, picture=profilePic, status=accntStatus, daRows=userUpcomingEvents[::-1], eventNum=len(userUpcomingEvents), eventRows=int(math.ceil(len(userUpcomingEvents)/2)), duesRows = userActiveDues, numDues = len(userActiveDues), activeDuesRows=int(math.ceil(len(userActiveDues)/2)), deeseRows=userAttendedEvents[::-1], eventNum2=len(userAttendedEvents), attendedEventRows=int(math.ceil(len(userAttendedEvents)/2)));
 
     
 @app.route("/editProfilePicture", methods=["POST"])
@@ -215,21 +217,22 @@ def loadTempDB():
 	# SQL command string.
 	# The "?" characters get replaced by the items in the "data" tuple, next line of code.
 	sqlEvent = "insert into Events(name, location, description, startTime) values (?,?,?,?);"
-	sqlMembers = "insert into Members(phone, email, permission, accountFlagged, memberPhoto) values (?,?,?,?,?);"
+	sqlMembers = "insert into Members(phone, email, permission, clubJoinDay, accountFlagged, memberPhoto) values (?,?,?,?,?,?);"
 	sqlLogins = "insert into Logins(memberID, userName, passwordHash, isActive) values (?,?,?,?);"
 	
 	# Parameters to be substituted for the "?" in the "sql" statement. Doing it this way SHOULD auto-cleanse 
 	# the parameters and help prevent SQL injections.
-	dataEventA = ("Opening Party", "ASFCACFS", "Creating this event is the occasion for celebration.", datetime(datetime.now().year, 12, 31, 14, 30))
-	dataEventB = ("Get Together", "LH 1302", "Talk about the future of the club.", datetime(datetime.now().year, 12, 31, 14, 30))
-	dataEventC = ("Debate Time", "C10101", "Who is correct? Who is wrong?", datetime(datetime.now().year, 12, 31, 14, 30))
-	dataEventD = ("The Event Of All Time", "Clock Tower", "Bing Bong goes the clock tower!", datetime(datetime.now().year, 12, 31, 14, 30))
-	dataEventE = ("testEvent", "nowhere", "Creating this event is the occasion for celebration", datetime(datetime.now().year, 12, 31, 14, 30))
+	dataEventA = ("Opening Party", "ASFCACFS", "Creating this event is the occasion for celebration.", datetime(datetime.now().year, 4, 30, 1, 00))
+	dataEventB = ("Get Together", "LH 1302", "Talk about the future of the club.", datetime(datetime.now().year, 6, 16, 16, 4))
+	dataEventC = ("Debate Time", "C10101", "Who is correct? Who is wrong?", datetime(datetime.now().year, 10, 31, 9, 45))
+	dataEventD = ("The Event Of All Time", "Clock Tower", "Bing Bong goes the clock tower!", datetime(datetime.now().year, 12, 31, 23, 59))
+	dataEventE = ("testEvent", "nowhere", "Creating this event is the occasion for celebration", datetime(datetime.now().year, 5, 9, 1, 00))
 	
-	dataMemberA = ("214-556-9020", "MrMays@letourneau.edu", 1, False, "stoat.png")
-	dataMemberB = ("(332)-293-8501", "MsWickland@letourneau.edu", 1, False, "owl.png")
-	dataMemberC = ("931225738989", "MrHall@letourneau.edu", 2, False, "hedgehog.png")
-	dataMemberD = ("1(933)-232-2783", "DrZheng@letourneau.edu", 3, False, "drZheng.png")
+	dataMemberA = ("214-556-9020", "MrMays@letourneau.edu", 1, datetime(2001, 5, 16, 19, 1), False, "stoat.png")
+	dataMemberB = ("(332)-293-8501", "MsWickland@letourneau.edu", 1, datetime(2923, 4, 11, 15, 15), False, "owl.png")
+	dataMemberC = ("931225738989", "MrHall@letourneau.edu", 2, datetime(2015, 10, 30, 1, 0), False, "hedgehog.png")
+	dataMemberD = ("1(933)-232-2783", "DrZheng@letourneau.edu", 3, datetime(10, 10, 10, 10, 10), False, "drZheng.png")
+	dataMemberE = ("1(800)-588-2300", "MrHammers@letourneau.edu", 1, datetime(10, 10, 10, 10, 10), True, "bear.png")
 
 	# run sql commands with the coresponding data
 	pointer.execute(sqlEvent, dataEventA);
@@ -242,6 +245,7 @@ def loadTempDB():
 	pointer.execute(sqlMembers, dataMemberB);
 	pointer.execute(sqlMembers, dataMemberC);
 	pointer.execute(sqlMembers, dataMemberD);
+	pointer.execute(sqlMembers, dataMemberE);
 	
 	pointer.execute("select * from Members")
 	daMems = pointer.fetchall()
@@ -250,11 +254,13 @@ def loadTempDB():
 	dataLoginsB = (daMems[1][0], "ElianaW", "passwordB", True)
 	dataLoginsC = (daMems[2][0], "TitusH", "passwordC", True)
 	dataLoginsD = (daMems[3][0], "DrZhengDaAdmin", "passwordD", True)
+	dataLoginsE = (daMems[4][0], "JoeH", "passwordE", True)
 	
 	pointer.execute(sqlLogins, dataLoginsA);
 	pointer.execute(sqlLogins, dataLoginsB);
 	pointer.execute(sqlLogins, dataLoginsC);
 	pointer.execute(sqlLogins, dataLoginsD);
+	pointer.execute(sqlLogins, dataLoginsE);
 	
 	# commiting all changes within function to database
 	conn.commit()
@@ -344,7 +350,7 @@ def eventsPage():
 	
 	# obtain all event info and store into eventData
 	pointer.execute("SELECT * FROM Events")
-	rows = pointer.fetchall()
+	rows = pointer.fetchall()[::-1]
 	
 	pointer.close()
 	conn.close()
