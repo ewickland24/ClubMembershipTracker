@@ -65,7 +65,7 @@ def signIn():
 		conn.close()
 		print(result)
 		if (result == None):
-			error = 'Invalid username or password'
+			error = 'Invalid username or password.'
 		else:
 			(memberID, t1, t2, t3) = result
 			coolVar = memberID
@@ -75,7 +75,7 @@ def signIn():
 	# was GET or the credentials were invalid
 	
 	# return render_template('signingIn.html', error=error)
-	return render_template("signingIn.html")
+	return render_template("signingIn.html", ohno = error)
 
 @app.route("/myProfile")
 def myProfile():
@@ -105,12 +105,29 @@ def myProfile():
     # get profile status
 	accntStatus = memberInfo[6]
     
+	# get permission Lv
+	permissionLv = memberInfo[3]
+	
+	# get full list of events
+	pointer.execute("select * from events")
+	allEvents = pointer.fetchall()
+	
     # get events that user is signed up for
 	pointer.execute("SELECT * FROM Events INNER JOIN Attendance ON Events.eventID = Attendance.eventID WHERE Attendance.memberID = " + str(coolVar) + " AND Attendance.attended = 0")
 	userUpcomingEvents = pointer.fetchall()
 	if userUpcomingEvents is None:
 		userUpcomingEvents = []
-
+	
+	upcomingEventNums = ()
+	j = 0
+	
+	for k in range(len(allEvents)):
+		if(len(userUpcomingEvents) <= j):
+				break
+		if(int(allEvents[k][0]) == int(userUpcomingEvents[j][0])):
+			j += 1
+			upcomingEventNums += (k,)
+	
 	# get user's active dues
 	pointer.execute("SELECT * FROM DuesHistory WHERE memberID = ? AND paid = ?", (str(coolVar), 0))
 	userActiveDues = pointer.fetchall()
@@ -122,11 +139,22 @@ def myProfile():
 	userAttendedEvents = pointer.fetchall()
 	if userAttendedEvents is None:
 		userAttendedEvents = []
-	#userAttendedEvents = []
+	
+	attendedEventNums = ()
+	j = 0
+	
+	for k in range(len(allEvents)):
+		if(len(userAttendedEvents) <= j):
+				break
+		if(int(allEvents[k][0]) == int(userAttendedEvents[j][0])):
+			j += 1
+			attendedEventNums += (k,)
+	
+	
 	pointer.close()
 	conn.close()
 	
-	return render_template("profilePage.html", username=userName, picture=profilePic, status=accntStatus, daRows=userUpcomingEvents, eventNum=len(userUpcomingEvents), eventRows=int(math.ceil(len(userUpcomingEvents)/2)), duesRows = userActiveDues, numDues = len(userActiveDues), activeDuesRows=int(math.ceil(len(userActiveDues)/2)), deeseRows=userAttendedEvents, eventNum2=len(userAttendedEvents), attendedEventRows=int(math.ceil(len(userAttendedEvents)/2)));
+	return render_template("profilePage.html", perLv = permissionLv, upEvNums = upcomingEventNums, atEvNums = attendedEventNums, username=userName, picture=profilePic, status=accntStatus, daRows=userUpcomingEvents, eventNum=len(userUpcomingEvents), eventRows=int(math.ceil(len(userUpcomingEvents)/2)), duesRows = userActiveDues, numDues = len(userActiveDues), activeDuesRows=int(math.ceil(len(userActiveDues)/2)), deeseRows=userAttendedEvents, eventNum2=len(userAttendedEvents), attendedEventRows=int(math.ceil(len(userAttendedEvents)/2)));
 
     
 @app.route("/editProfilePicture", methods=["POST"])
@@ -385,7 +413,7 @@ def goToEventPage(eventNum):
 	else:
 		isSignedUp = True
 	
-	#obtain permissions level and user photo
+	#obtain permissions level
 	pointer.execute("select * from Members where memberID = " + str(coolVar))
 	memberInfo = pointer.fetchone()
 	miniPic = memberInfo[7]
