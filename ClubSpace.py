@@ -37,8 +37,9 @@ def homePage():
 	pointer.execute("SELECT * from Members where memberID = " + str(coolVar))
 	memberInfo = pointer.fetchone()
 	miniPic = memberInfo[7]
+	permissionLv = int(memberInfo[3])
     
-	return render_template("homePage.html", username=userName, picture=miniPic, clubname=clubName, heroURL=herourl, description=clubDescr, helpfulInstructions = other);
+	return render_template("homePage.html", perLv = permissionLv, username=userName, picture=miniPic, clubname=clubName, heroURL=herourl, description=clubDescr, helpfulInstructions = other);
 
 @app.route("/signIn", methods=['POST', 'GET'])
 def signIn():
@@ -298,14 +299,18 @@ def membersPage():
 	if ((pointer.fetchone())[3] <= 1):
 		return redirect(url_for('homePage'))
 	
-		
+	# get profile picture
+	pointer.execute("SELECT * from Members where memberID = " + str(coolVar))
+	memberInfo = pointer.fetchone()
+	miniPic = memberInfo[7]
+	permissionLv = int(memberInfo[3])
 		
 	pointer.execute("SELECT memberID, userName, phone, email, permission, clubJoinDay, lastLogin, accountFlagged, memberPhoto FROM (Members NATURAL JOIN Logins)")
 	rows = pointer.fetchall()
 	pointer.close()
 	conn.close()
 	
-	return render_template("membersPage.html", memberRows=rows, memberNum=len(rows), rowCount=int(math.ceil(len(rows)/2)));
+	return render_template("membersPage.html", perLv = permissionLv, picture = miniPic, memberRows=rows, memberNum=len(rows), rowCount=int(math.ceil(len(rows)/2)));
 
 
 
@@ -334,10 +339,8 @@ def eventsPage():
 	pointer.execute("SELECT * from Members where memberID = " + str(coolVar))
 	memberInfo = pointer.fetchone()
 	miniPic = memberInfo[7]
+	permissionLv = int(memberInfo[3])
 	
-	#obtain permissions level
-	pointer.execute("select * from Members where memberID = " + str(coolVar))
-	permissionLv = int(pointer.fetchone()[3])
 	
 	# obtain all event info and store into eventData
 	pointer.execute("SELECT * FROM Events")
