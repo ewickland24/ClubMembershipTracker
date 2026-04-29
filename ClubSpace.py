@@ -27,18 +27,18 @@ def homePage():
 		database = "ClubDB")
 	
 	pointer = conn.cursor()
-    
-    # get username
-	pointer.execute("SELECT * from Logins where memberID = " + str(coolVar))
+	
+	# get username
+	pointer.execute("SELECT * FROM Logins WHERE memberID = " + str(coolVar))
 	loginInfo = pointer.fetchone()
 	userName = loginInfo[1]
-    
-    # get profile picture
-	pointer.execute("SELECT * from Members where memberID = " + str(coolVar))
+	
+	# get profile picture
+	pointer.execute("SELECT * FROM Members WHERE memberID = " + str(coolVar))
 	memberInfo = pointer.fetchone()
 	miniPic = memberInfo[7]
 	permissionLv = int(memberInfo[3])
-    
+	
 	return render_template("homePage.html", perLv = permissionLv, username=userName, picture=miniPic, clubname=clubName, heroURL=herourl, description=clubDescr, helpfulInstructions = other);
 
 @app.route("/signIn", methods=['POST', 'GET'])
@@ -100,28 +100,28 @@ def myProfile():
 		database = "ClubDB")
 	
 	pointer = conn.cursor()
-    
+	
 	# get username
-	pointer.execute("SELECT * from Logins where memberID = " + str(coolVar))
+	pointer.execute("SELECT * FROM Logins WHERE memberID = " + str(coolVar))
 	loginInfo = pointer.fetchone()
 	userName = loginInfo[1]
 	
 	# get profile picture
-	pointer.execute("SELECT * from Members where memberID = " + str(coolVar))
+	pointer.execute("SELECT * FROM Members WHERE memberID = " + str(coolVar))
 	memberInfo = pointer.fetchone()
 	profilePic = memberInfo[7]
-    
-    # get profile status
+	
+	# get profile status
 	accntStatus = memberInfo[6]
-    
+	
 	# get permission Lv
 	permissionLv = memberInfo[3]
 	
 	# get full list of events
-	pointer.execute("select * from events")
+	pointer.execute("SELECT * FROM Events")
 	allEvents = pointer.fetchall()
 	
-    # get events that user is signed up for
+	# get events that user is signed up for
 	pointer.execute("SELECT * FROM Events INNER JOIN Attendance ON Events.eventID = Attendance.eventID WHERE Attendance.memberID = " + str(coolVar) + " AND Attendance.attended = 0")
 	userUpcomingEvents = pointer.fetchall()
 	if userUpcomingEvents is None:
@@ -143,7 +143,7 @@ def myProfile():
 	if userActiveDues == None:
 		userActiveDues = []
 	
-    # get past events that user attended (DOES NOT CHECK THE DATE)
+	# get past events that user attended (DOES NOT CHECK THE DATE)
 	pointer.execute("SELECT * FROM Events INNER JOIN Attendance ON Events.eventID = Attendance.eventID WHERE Attendance.memberID = " + str(coolVar) + " AND Attendance.attended = 1")
 	userAttendedEvents = pointer.fetchall()
 	if userAttendedEvents is None:
@@ -167,31 +167,35 @@ def myProfile():
 	
 	return render_template("profilePage.html", perLv = permissionLv, upEvNums = upcomingEventNums, atEvNums = attendedEventNums, username=userName, picture=profilePic, status=accntStatus, daRows=userUpcomingEvents[::-1], eventNum=len(userUpcomingEvents), eventRows=int(math.ceil(len(userUpcomingEvents)/2)), duesRows = userActiveDues, numDues = len(userActiveDues), activeDuesRows=int(math.ceil(len(userActiveDues)/2)), deeseRows=userAttendedEvents[::-1], eventNum2=len(userAttendedEvents), attendedEventRows=int(math.ceil(len(userAttendedEvents)/2)));
 
-    
+	
 @app.route("/editProfilePicture", methods=["POST"])
 def editProfilePicture():
-    # connect to the database
-    conn = mariadb.connect(
-        user = "SE1DB",
-        password = "TemporaryAuthentication",
-        host = "localhost",
-        port = 3306,
-        database = "ClubDB")
-    
-    pointer = conn.cursor()
-    
-    # set new profile photo
-    selectedPic = request.form['profilePicOption']
-    pointer.execute("UPDATE Members SET memberPhoto = ? WHERE memberID = ?", (str(selectedPic), coolVar))
-    
-    # commit the change to the database
-    conn.commit()
-    
-    pointer.close()
-    conn.close()
-    
-    # reload the profile page so new picture apprears
-    return redirect(url_for("myProfile"));
+	global coolVar
+	if coolVar == -1:
+		#print("Nice try!")
+		return redirect(url_for('signIn'))
+	# connect to the database
+	conn = mariadb.connect(
+		user = "SE1DB",
+		password = "TemporaryAuthentication",
+		host = "localhost",
+		port = 3306,
+		database = "ClubDB")
+	
+	pointer = conn.cursor()
+	
+	# set new profile photo
+	selectedPic = request.form['profilePicOption']
+	pointer.execute("UPDATE Members SET memberPhoto = ? WHERE memberID = ?", (str(selectedPic), coolVar))
+	
+	# commit the change to the database
+	conn.commit()
+	
+	pointer.close()
+	conn.close()
+	
+	# reload the profile page so new picture apprears
+	return redirect(url_for("myProfile"));
 
 # use to form a DB that can be used for testing
 @app.route("/loadTempDB")
@@ -216,6 +220,7 @@ def loadTempDB():
 	
 	# SQL command string.
 	# The "?" characters get replaced by the items in the "data" tuple, next line of code.
+	
 	sqlEvent = "insert into Events(name, location, description, startTime) values (?,?,?,?);"
 	sqlMembers = "insert into Members(phone, email, permission, clubJoinDay, accountFlagged, memberPhoto) values (?,?,?,?,?,?);"
 	sqlLogins = "insert into Logins(memberID, userName, passwordHash, isActive) values (?,?,?,?);"
@@ -231,9 +236,9 @@ def loadTempDB():
 	dataMemberA = ("214-556-9020", "MrMays@letourneau.edu", 1, datetime(2001, 5, 16, 19, 1), False, "stoat.png")
 	dataMemberB = ("(332)-293-8501", "MsWickland@letourneau.edu", 1, datetime(2923, 4, 11, 15, 15), False, "owl.png")
 	dataMemberC = ("931225738989", "MrHall@letourneau.edu", 2, datetime(2015, 10, 30, 1, 0), False, "hedgehog.png")
-	dataMemberD = ("1(933)-232-2783", "DrZheng@letourneau.edu", 3, datetime(10, 10, 10, 10, 10), False, "drZheng.png")
-	dataMemberE = ("1(800)-588-2300", "MrHammers@letourneau.edu", 1, datetime(10, 10, 10, 10, 10), True, "bear.png")
-
+	dataMemberD = ("1(800)-588-2300", "MrHammers@letourneau.edu", 1, datetime(10, 10, 10, 10, 10), True, "bear.png")
+	dataMemberE = ("1(933)-232-2783", "DrZheng@letourneau.edu", 3, datetime(10, 10, 10, 10, 10), False, "drZheng.png")
+	
 	# run sql commands with the coresponding data
 	pointer.execute(sqlEvent, dataEventA);
 	pointer.execute(sqlEvent, dataEventB);
@@ -247,14 +252,14 @@ def loadTempDB():
 	pointer.execute(sqlMembers, dataMemberD);
 	pointer.execute(sqlMembers, dataMemberE);
 	
-	pointer.execute("select * from Members")
+	pointer.execute("SELECT * FROM Members")
 	daMems = pointer.fetchall()
 	
 	dataLoginsA = (daMems[0][0], "NoahM", "passwordA", True)
 	dataLoginsB = (daMems[1][0], "ElianaW", "passwordB", True)
 	dataLoginsC = (daMems[2][0], "TitusH", "passwordC", True)
-	dataLoginsD = (daMems[3][0], "DrZhengDaAdmin", "passwordD", True)
-	dataLoginsE = (daMems[4][0], "JoeH", "passwordE", True)
+	dataLoginsD = (daMems[3][0], "JoeH", "passwordD", True)
+	dataLoginsE = (daMems[4][0], "DrZhengDaAdmin", "passwordE", True)
 	
 	pointer.execute(sqlLogins, dataLoginsA);
 	pointer.execute(sqlLogins, dataLoginsB);
@@ -281,11 +286,11 @@ def signOut():
 
 # pointer.execute("SELECT memberID, userName, phone, email, permission, clubJoinDay, lastLogin, accountFlagged, memberPhoto FROM ((SELECT * FROM Members WHERE permission >= ?) NATURAL JOIN Logins)", (-2))
 
+#=========================================================
+# Member code:
 @app.route("/membersPage")
 def membersPage():
 	global coolVar
-	memberID = coolVar
-	print(coolVar)
 	if coolVar == -1:
 		#print("Nice try!")
 		return redirect(url_for('signIn'))
@@ -299,27 +304,85 @@ def membersPage():
 	
 	pointer = conn.cursor()
 	
-	# Validate member permissions
+	# Validate member permissions and get user profile picture
 	pointer.execute("SELECT * FROM Members WHERE memberID = ?;", (coolVar,))
-	#result = pointer.fetchone()
-	if ((pointer.fetchone())[3] <= 1):
-		return redirect(url_for('homePage'))
-	
-	# get profile picture
-	pointer.execute("SELECT * from Members where memberID = " + str(coolVar))
 	memberInfo = pointer.fetchone()
+	permissionLv = memberInfo[3]
+	if (permissionLv < 2):
+		pointer.close()
+		conn.close()	
+		return redirect(url_for('homePage'))
 	miniPic = memberInfo[7]
-	permissionLv = int(memberInfo[3])
-		
-	pointer.execute("SELECT memberID, userName, phone, email, permission, clubJoinDay, lastLogin, accountFlagged, memberPhoto FROM (Members NATURAL JOIN Logins)")
+	
+	#pointer.execute("SELECT memberID, userName, phone, email, permission, clubJoinDay, lastLogin, accountFlagged, memberPhoto FROM (SELECT * FROM Members WHERE permission > -3) NATURAL JOIN Logins")
+	pointer.execute("SELECT memberID, userName, phone, email, permission, clubJoinDay, lastLogin, accountFlagged, memberPhoto FROM Members NATURAL JOIN Logins WHERE Members.permission > -3")
 	rows = pointer.fetchall()
+	pointer.execute("SELECT memberID, userName, phone, email, permission, clubJoinDay, lastLogin, accountFlagged, memberPhoto FROM Members NATURAL JOIN Logins WHERE Members.accountFlagged = TRUE AND Members.permission > -3")
+	flagrows = pointer.fetchall()
 	pointer.close()
 	conn.close()
 	
-	return render_template("membersPage.html", perLv = permissionLv, picture = miniPic, memberRows=rows, memberNum=len(rows), rowCount=int(math.ceil(len(rows)/2)));
+	return render_template("membersPage.html", perLv = permissionLv, picture=miniPic, memberRows=rows, memberNum=len(rows), flaggedRows = flagrows, flaggedNum = len(flagrows), rowCount=int(math.ceil(len(rows)/2)));
 
+@app.route("/addMember", methods=["POST"])
+def addMember():
+	conn = mariadb.connect(
+		user = "SE1DB",
+		password = "TemporaryAuthentication",
+		host = "localhost",
+		port = 3306,
+		database = "ClubDB")
+	
+	pointer = conn.cursor()
+	
+	newMemberSQL = "INSERT INTO Members(phone, email, permission, clubJoinDay, memberPhoto) VALUES (?,?,1,NOW(),?) RETURNING memberID;"
+	newMemberLoginSQL = "INSERT INTO Logins(memberID, userName, passwordHash) VALUES (?,?,?);"
+	
+	newMemberData = (request.form['newPhone'], request.form['newEmail'], "badger.png")
+	pointer.execute(newMemberSQL, newMemberData)
+	memID = (pointer.fetchone())[0]
+	
+	# SECURITY TODO: Convert to hashed passwords, along with the signin code.
+	newMemberLoginData = (memID, request.form['newUserName'], request.form['newPassword'])
+	pointer.execute(newMemberLoginSQL, newMemberLoginData)
+	
+	# commiting all changes within function to database
+	conn.commit()
+	
+	pointer.close()
+	conn.close()
+	
+	return redirect(url_for("membersPage"));
 
+@app.route("/removeMember", methods=["POST"])
+def removeMember():
+	conn = mariadb.connect(
+		user = "SE1DB",
+		password = "TemporaryAuthentication",
+		host = "localhost",
+		port = 3306,
+		database = "ClubDB")
+	
+	pointer = conn.cursor()
+		
+	removeName = request.form['memberToRemove']
+	pointer.execute("SELECT * FROM Logins WHERE userName = ?", (removeName,))
+	removeID = (pointer.fetchone())[0]
+	
+	# run sql commands with the coresponding data
+	pointer.execute("UPDATE Members SET permission = -3 WHERE memberID = ?;", (removeID,))
+	pointer.execute("UPDATE Logins SET isActive = FALSE WHERE memberID = ?;", (removeID,))
+	
+	# commiting all changes within function to database
+	conn.commit()
+	
+	pointer.close()
+	conn.close()
+	
+	return redirect(url_for("membersPage"));
 
+#=========================================================
+# Event code:
 @app.route("/eventsPage")
 def eventsPage():
 	global coolVar
@@ -335,14 +398,14 @@ def eventsPage():
 		database = "ClubDB")
 	
 	pointer = conn.cursor()
-    
-    # get username
-	pointer.execute("SELECT * from Logins where memberID = " + str(coolVar))
+	
+	# get username
+	pointer.execute("SELECT * FROM Logins WHERE memberID = " + str(coolVar))
 	loginInfo = pointer.fetchone()
 	userName = loginInfo[1]
-    
-    # get profile picture
-	pointer.execute("SELECT * from Members where memberID = " + str(coolVar))
+	
+	# get profile picture
+	pointer.execute("SELECT * FROM Members WHERE memberID = " + str(coolVar))
 	memberInfo = pointer.fetchone()
 	miniPic = memberInfo[7]
 	permissionLv = int(memberInfo[3])
@@ -361,15 +424,15 @@ def eventsPage():
 @app.route("/createNewEvent", methods=["POST"])
 def createNewEvent():
 	conn = mariadb.connect(
-        user = "SE1DB",
-        password = "TemporaryAuthentication",
-        host = "localhost",
-        port = 3306,
-        database = "ClubDB")
+		user = "SE1DB",
+		password = "TemporaryAuthentication",
+		host = "localhost",
+		port = 3306,
+		database = "ClubDB")
 	
 	pointer = conn.cursor()
 	
-	sqlNewEvent = "insert into Events(name, location, description, startTime) values (?,?,?,?);"
+	sqlNewEvent = "INSERT INTO Events(name, location, description, startTime) VALUES (?,?,?,?);"
 	
 	evMonth = request.form['daEventMonth']
 	
@@ -421,11 +484,11 @@ def createNewEvent():
 @app.route("/deleteEvent", methods=["POST"])
 def deleteEvent():
 	conn = mariadb.connect(
-        user = "SE1DB",
-        password = "TemporaryAuthentication",
-        host = "localhost",
-        port = 3306,
-        database = "ClubDB")
+		user = "SE1DB",
+		password = "TemporaryAuthentication",
+		host = "localhost",
+		port = 3306,
+		database = "ClubDB")
 	
 	pointer = conn.cursor()
 		
@@ -433,7 +496,7 @@ def deleteEvent():
 	
 	
 	# run sql commands with the coresponding data
-	pointer.execute("delete from Events where name = '" + str(evName) + "'");
+	pointer.execute("DELETE FROM Events WHERE name = '" + str(evName) + "'");
 	
 	# commiting all changes within function to database
 	conn.commit()
@@ -463,7 +526,7 @@ def goToEventPage(eventNum):
 	daEvent = pointer.fetchall()
 	evID, evName, evLocation, evDiscription, evStart, evStop = daEvent[int(eventNum)]
 	
-	pointer.execute("select * from Attendance where memberID = " + str(coolVar) + " and eventID = " + str(evID))
+	pointer.execute("SELECT * FROM Attendance WHERE memberID = " + str(coolVar) + " AND eventID = " + str(evID))
 	isSignedUp = pointer.fetchone()
 	if (isSignedUp == None):
 		isSignedUp = False
@@ -471,13 +534,13 @@ def goToEventPage(eventNum):
 		isSignedUp = True
 	
 	#obtain permissions level
-	pointer.execute("select * from Members where memberID = " + str(coolVar))
+	pointer.execute("SELECT * FROM Members WHERE memberID = " + str(coolVar))
 	memberInfo = pointer.fetchone()
 	miniPic = memberInfo[7]
 	permissionLv = int(memberInfo[3])
 	
 	# get username
-	pointer.execute("SELECT * from Logins where memberID = " + str(coolVar))
+	pointer.execute("SELECT * FROM Logins WHERE memberID = " + str(coolVar))
 	loginInfo = pointer.fetchone()
 	userName = loginInfo[1]
 	
@@ -495,22 +558,22 @@ def goToEventPage(eventNum):
 @app.route("/takeAttendance/<eventID>/<eventNumber>", methods=["POST"])
 def takeAttendance(eventID, eventNumber):
 	conn = mariadb.connect(
-        user = "SE1DB",
-        password = "TemporaryAuthentication",
-        host = "localhost",
-        port = 3306,
-        database = "ClubDB")
+		user = "SE1DB",
+		password = "TemporaryAuthentication",
+		host = "localhost",
+		port = 3306,
+		database = "ClubDB")
 	
 	pointer = conn.cursor()
 	
-	pointer.execute("select Attendance.memberID from Attendance where Attendance.eventID = " + str(eventID))
+	pointer.execute("SELECT Attendance.memberID FROM Attendance WHERE Attendance.eventID = " + str(eventID))
 	attendingMems = pointer.fetchall()
 	for c in range(len(attendingMems)):
 		evAttendance = request.form.get("daCheck" + str(c)) #attendingMems[c][0])
 		if(evAttendance == None):
-			pointer.execute("update Attendance set attended = false where memberID = " + str(attendingMems[c][0]) + " and eventID = " + str(eventID)) 
+			pointer.execute("UPDATE Attendance SET attended = false WHERE memberID = " + str(attendingMems[c][0]) + " AND eventID = " + str(eventID)) 
 		else:
-			pointer.execute("update Attendance set attended = true where memberID = " + str(attendingMems[c][0]) + " and eventID = " + str(eventID))
+			pointer.execute("UPDATE Attendance SET attended = true WHERE memberID = " + str(attendingMems[c][0]) + " AND eventID = " + str(eventID))
 	
 	
 	# commiting all changes within function to database
@@ -534,10 +597,10 @@ def eventSignUp(evID, evNum, amISignedUp):
 	
 	pointer = conn.cursor()
 	if(amISignedUp == "False"):
-		sqlEventSignUp = "insert into Attendance(memberID, eventID, attended) values (?,?,?);"
+		sqlEventSignUp = "INSERT INTO Attendance(memberID, eventID, attended) VALUES (?,?,?);"
 		pointer.execute(sqlEventSignUp, [coolVar, evID, False])
 	elif(amISignedUp == "True"):
-		pointer.execute("DELETE FROM Attendance where memberID = " + str(coolVar) + " and eventID = " + str(evID) + ";");
+		pointer.execute("DELETE FROM Attendance WHERE memberID = " + str(coolVar) + " AND eventID = " + str(evID) + ";");
 	conn.commit()
 	
 	pointer.close()
