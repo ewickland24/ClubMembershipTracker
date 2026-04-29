@@ -1,7 +1,35 @@
 {% extends "baseTemplate.html" %}
 {% block title %}Home Page{% endblock %}
-{% block header %}Home Page{% endblock %}
+{% block header %}
+<div class="jumbotron jumbotron-fluid hero-banner"
+	 style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url({{heroURL}}); background-size: cover; background-position: center;">
+  <div class="container text-center text-white">
+    <h1 class="text-center mb-3">⁙{{clubname}}⁙</h1>
+    <h3 class="lead">Welcome to our Home Page!</h3>
+  </div>
+</div>
+{% endblock %}
 {% block content %}
-<h3>Welcome!</h3>
-<p>This is our home page. One day it will be useful.</p>
+<section class= "text-center mt-5">
+	<div>
+		<h4>About Us</h4>
+		<div class="container">
+			<div class="row justify-content-center">
+				<div class="col-md-6 text-center">
+					<p style="white-space: pre-line;">{{description}}</p>
+				</div>
+			</div>
+		</div>
+	</div>
+	<br>
+	<div>
+		<h4>Getting Started</h4>
+		<div class="container">
+			<div class="row justify-content-center">
+				<div class="col-md-6 text-center">
+					<p style="white-space: pre-line;">{{helpfulInstructions}}</p>
+				</div>
+			</div>
+		</div>
+	</div>
 {% endblock %}
