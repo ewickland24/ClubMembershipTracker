@@ -1,19 +1,32 @@
 {% extends "baseTemplate.html" %}
 {% block title %}Profile{% endblock%}
-{% block header %}<h1 class="text-center mb-3">⁙You⁙</h1>{% endblock %}
+{% block header %}<h1 class="text-center mb-3">⁙{{username}}⁙</h1>{% endblock %}
 {% block content %}
 <!-- profile picture selection-->
 <section>
 	<div class= "text-center">
-	<img src="{{ url_for('static', filename='profileImages/' + picture + '.png') }}" class="rounded-circle"
+	<!--Account status display-->
+	{% if status != 0 %}
+		<div class="alert alert-danger" role="alert">
+			<i class="bi bi-exclamation-triangle-fill"></i>
+			<strong>ACCOUNT SUSPENDED</strong>
+			<i class="bi bi-exclamation-triangle-fill"></i>
+		</div>
+	{% endif %}
+	
+	<!--Profile picture-->
+	<img src="{{ url_for('static', filename='profileImages/' + picture) }}" class="rounded-circle"
 	style="width: 150px; height: 150px; object-fit: cover" alt="ProfilePNG">
-	</div>
+	
+	{% if perLv < 3 %}
 	<div class="text-center">
 		<!-- Button trigger modal for picture display -->
 		<button type="button" class="btn mt-2" data-toggle="modal" data-target="#profilePictureModal">
 		Edit Profile Photo
 		</button>
 	</div>
+	{% endif %}
+	
 	<!-- Modal holding profile picture options -->
 		<div class="modal fade" id="profilePictureModal" tabindex="-1" aria-labelledby="profPicModLabel" aria-hidden="true">
 			<div class="modal-dialog">
@@ -25,68 +38,68 @@
 						<div class="modal-body text-center">
 						<!--Row 1-->
 							<div class="btn-group" role="group" aria-label="Basic example">
-								<input type="radio" class="btn-check" id="badger" name="profilePicOption" value="badger">
+								<input type="radio" class="btn-check" id="badger" name="profilePicOption" value="badger.png">
 								<label for="badger"><img src="{{ url_for('static', filename='profileImages/badger.png') }}" class="rounded-circle"
 									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
 								</label>
 								
-								<input type="radio" id="bear" name="profilePicOption" value="bear">
+								<input type="radio" id="bear" name="profilePicOption" value="bear.png">
 								<label for="bear"><img src="{{ url_for('static', filename='profileImages/bear.png') }}" class="rounded-circle"
 									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
 								</label>
 								
-								<input type="radio" id="betaFish" name="profilePicOption" value="betaFish">
+								<input type="radio" id="betaFish" name="profilePicOption" value="betaFish.png">
 								<label for="betaFish"><img src="{{ url_for('static', filename='profileImages/betaFish.png') }}" class="rounded-circle"
 									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
 								</label>
 							</div>
 							<!--Row 2-->
 							<div class="btn-group" role="group" aria-label="Basic example">
-								<input type="radio" id="clownFish" name="profilePicOption" value="clownFish">
+								<input type="radio" id="clownFish" name="profilePicOption" value="clownFish.png">
 								<label for="clownFish"><img src="{{ url_for('static', filename='profileImages/clownFish.png') }}" class="rounded-circle"
 									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
 								</label>
 								
-								<input type="radio" id="deer" name="profilePicOption" value="deer">
+								<input type="radio" id="deer" name="profilePicOption" value="deer.png">
 								<label for="deer"><img src="{{ url_for('static', filename='profileImages/deer.png') }}" class="rounded-circle"
 									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
 								</label>
 								
-								<input type="radio" id="fox" name="profilePicOption" value="fox">
+								<input type="radio" id="fox" name="profilePicOption" value="fox.png">
 								<label for="fox"><img src="{{ url_for('static', filename='profileImages/fox.png') }}" class="rounded-circle"
 									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
 								</label>
 							</div>
 							<!--Row 3-->
 							<div class="btn-group" role="group" aria-label="Basic example">
-								<input type="radio" id="hedgehog" name="profilePicOption" value="hedgehog">
+								<input type="radio" id="hedgehog" name="profilePicOption" value="hedgehog.png">
 								<label for="hedgehog"><img src="{{ url_for('static', filename='profileImages/hedgehog.png') }}" class="rounded-circle"
 									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
 								</label>
 								
-								<input type="radio" id="owl" name="profilePicOption" value="owl">
+								<input type="radio" id="owl" name="profilePicOption" value="owl.png">
 								<label for="owl"><img src="{{ url_for('static', filename='profileImages/owl.png') }}" class="rounded-circle"
 									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
 								</label>
 								
-								<input type="radio" id="rabbit" name="profilePicOption" value="rabbit">
+								<input type="radio" id="rabbit" name="profilePicOption" value="rabbit.png">
 								<label for="rabbit"><img src="{{ url_for('static', filename='profileImages/rabbit.png') }}" class="rounded-circle"
 									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
 								</label>
 							</div>
 							<!--Row 4-->
 							<div class="btn-group" role="group" aria-label="Basic example">
-								<input type="radio" id="squirrel" name="profilePicOption" value="squirrel">
+								<input type="radio" id="squirrel" name="profilePicOption" value="squirrel.png">
 								<label for="squirrel"><img src="{{ url_for('static', filename='profileImages/squirrel.png') }}" class="rounded-circle"
 									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
 								</label>
 								
-								<input type="radio" id="stoat" name="profilePicOption" value="stoat">
+								<input type="radio" id="stoat" name="profilePicOption" value="stoat.png">
 								<label for="stoat"><img src="{{ url_for('static', filename='profileImages/stoat.png') }}" class="rounded-circle"
 									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
 								</label>
 								
-								<input type="radio" id="trout" name="profilePicOption" value="trout">
+								<input type="radio" id="trout" name="profilePicOption" value="trout.png">
 								<label for="trout"><img src="{{ url_for('static', filename='profileImages/trout.png') }}" class="rounded-circle"
 									style="width: 100px; height: 100px; object-fit: cover" alt="ProfilePNG">
 								</label>
@@ -94,7 +107,9 @@
 						</div>
 						<div class="modal-footer">
 							<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-							<button type="submit" class="btn btn-primary">Save changes</button>
+							<button type="submit" class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
+							onmouseover="this.style.backgroundColor='#0A69C8'"
+							onmouseout="this.style.backgroundColor='#3c5096'">Save changes</button>
 						</div>
 					</form>
 				</div>
@@ -106,51 +121,133 @@
 <section>
 	<div class= "text-center mt-5">
 		<h4>Your Upcoming Events</h4>
-		<ul class="list-group list-group-horizontal justify-content-center mb-5">
-			<li class="list-group-item">
-				<div class="card">
-					<div class="card-body">
-						<h5 class="card-title">My Event</h5>
-						<p class="card-text">Explaining the event!</p>
-						<p class="card-text">April 15, 2026</p>
-						<a href="#" class="btn btn-primary">View Event</a>
+		<hr>
+		{% if eventRows != 0 %}
+			{% for c in range(eventRows) %}
+			<div class="row text-center d-flex justify-content-center mb-4">
+				  <div class="col-sm-5">
+					<div class="card">
+					  <div class="card-body">
+						<h5 class="card-title">{{daRows[2*c][1]}}</h5>
+						<p class="card-text">{{daRows[2*c][2]}}</p>
+						<p class="card-text">{{daRows[2*c][4]}}</p>
+						<a href="loadEvent{{upEvNums[2*c]}}" class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
+							onmouseover="this.style.backgroundColor='#0A69C8'"
+							onmouseout="this.style.backgroundColor='#3c5096'">See Details</a>
+					  </div>
 					</div>
-				</div>
-			</li>
-		  <li class="list-group-item">
-			<div class="card">
-				<div class="card-body">
-					<h5 class="card-title">My Event</h5>
-					<p class="card-text">Explaining the event!</p>
-					<p class="card-text">April 15, 2026</p>
-					<a href="#" class="btn btn-primary">View Event</a>
-				</div>
+				  </div>
+				  {% if 2*c+1 < eventNum %}
+				  <div class="col-sm-5">
+					<div class="card">
+					  <div class="card-body">
+						<h5 class="card-title">{{daRows[1+2*c][1]}}</h5>
+						<p class="card-text">{{daRows[1+2*c][2]}}</p>
+						<p class="card-text">{{daRows[1+2*c][4]}}</p>
+						<a href="loadEvent{{upEvNums[2*c+1]}}" class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
+							onmouseover="this.style.backgroundColor='#0A69C8'"
+							onmouseout="this.style.backgroundColor='#3c5096'">See Details</a>
+					  </div>
+					</div>
+				  </div>
+				  {% endif %}
 			</div>
-		  </li>
-		  <li class="list-group-item">Another event.</li>
-		</ul>
-	</div>
+			{% endfor %}
+		{% endif %}
+		
+		{% if eventRows == 0 %}
+			<h5>You haven't signed up for an event yet!</h5>
+			<p>Go to the Events page to sign up for an event! You can cancel later if you need to.</p>
+		{% endif %}
 </section>
+<hr>
 
+<!--Active dues display-->
 <section>
 	<div class= "text-center mb-5">
 		<h4>Active Dues</h4>
-		<ul class="list-group list-group-horizontal justify-content-center">
-		  <li class="list-group-item">An item</li>
-		  <li class="list-group-item">A second item</li>
-		  <li class="list-group-item">A third item</li>
-		</ul>
+		<hr>
+		{% if activeDuesRows != 0 %}
+			{% for c in range(activeDuesRows) %}
+			<div class="row text-center d-flex justify-content-center mb-4">
+				  <div class="col-sm-5">
+					<div class="card">
+					  <div class="card-body">
+						<h5 class="card-title">{{duesRows[2*c][1]}}</h5>
+						<p class="card-text">{{duesRows[2*c][2]}}</p>
+						<a href=# class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
+							onmouseover="this.style.backgroundColor='#0A69C8'"
+							onmouseout="this.style.backgroundColor='#3c5096'">Pay</a>
+					  </div>
+					</div>
+				  </div>
+				  {% if 2*c+1 < numDues %}
+				  <div class="col-sm-5">
+					<div class="card">
+					  <div class="card-body">
+						<h5 class="card-title">{{duesRows[1+2*c][1]}}</h5>
+						<p class="card-text">{{duesRows[1+2*c][2]}}</p>
+						<a href=# class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
+							onmouseover="this.style.backgroundColor='#0A69C8'"
+							onmouseout="this.style.backgroundColor='#3c5096'">Pay</a>
+					  </div>
+					</div>
+				  </div>
+				  {% endif %}
+			</div>
+			{% endfor %}
+		{% endif %}
+		
+		{% if activeDuesRows == 0 %}
+			<h5>You don't have any active dues. Hooray!</h5>
+			<p>Dues will appear when your membership fee or other fees are due.</p>
+		{% endif %}
 	</div>
 </section>
+<hr>
 
+<!--Attended events display-->
 <section>
 	<div class= "text-center mb-5">
 		<h4>Past Events Attended</h4>
-		<ul class="list-group list-group-horizontal justify-content-center">
-		  <li class="list-group-item">An item</li>
-		  <li class="list-group-item">A second item</li>
-		  <li class="list-group-item">A third item</li>
-		</ul>
+		<hr>
+		{% if attendedEventRows != 0 %}
+			{% for c in range(attendedEventRows) %}
+			<div class="row text-center d-flex justify-content-center mb-4">
+				  <div class="col-sm-5">
+					<div class="card">
+					  <div class="card-body">
+						<h5 class="card-title">{{deeseRows[2*c][1]}}</h5>
+						<p class="card-text">{{deeseRows[2*c][2]}}</p>
+						<p class="card-text">{{deeseRows[2*c][4]}}</p>
+						<a href="loadEvent{{2*c}}" class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
+							onmouseover="this.style.backgroundColor='#0A69C8'"
+							onmouseout="this.style.backgroundColor='#3c5096'">See Details</a>
+					  </div>
+					</div>
+				  </div>
+				  {% if 2*c+1 < eventNum2 %}
+				  <div class="col-sm-5">
+					<div class="card">
+					  <div class="card-body">
+						<h5 class="card-title">{{deeseRows[1+2*c][1]}}</h5>
+						<p class="card-text">{{deeseRows[1+2*c][2]}}</p>
+						<p class="card-text">{{deeseRows[1+2*c][4]}}</p>
+						<a href="loadEvent{{2*c+1}}" class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
+							onmouseover="this.style.backgroundColor='#0A69C8'"
+							onmouseout="this.style.backgroundColor='#3c5096'">See Details</a>
+					  </div>
+					</div>
+				  </div>
+				  {% endif %}
+			</div>
+			{% endfor %}
+		{% endif %}
+		
+		{% if attendedEventRows == 0 %}
+			<h5>You haven't attended an event yet!</h5>
+			<p>Go to the Events page to sign up! A club officer will mark you attended when you go.</p>
+		{% endif %}
 		<!--adds a break line for a little more padding at the bottom-->
 		<br></br>
 	</div>

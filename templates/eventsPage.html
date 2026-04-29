@@ -1,19 +1,260 @@
 {% extends "baseTemplate.html" %}
 {% block title %}Events{% endblock%}
 {% block header %}
-<h1 class="text-center">Events</h1>
+<h1 class="text-center">All Events</h1>
 {% endblock %}
 {% block content %}
 
+{% if perLv > 1 %}
+<section>
+	<div class="d-flex justify-content-center mt-3">
+    <div class="card p-4" style="width: 300px;">
+	<div class="text-center">
+			<div class="row">
+				<div class="col">
+					<!-- Button trigger modal for creating events -->
+					<button type="button"
+							class="btn btn-primary"
+							style="background-color:#3c5096; transition:background-color .2s ease;"
+							onmouseover="this.style.backgroundColor='#0A69C8'"
+							onmouseout="this.style.backgroundColor='#3c5096'"
+							data-toggle="modal"
+							data-target="#createEvent">
+						Create Event
+					</button>					
+				</div>
+				<div class="col">
+					<!-- Button trigger modal for deleting events -->
+					<button type="button" class="btn btn-secondary" data-toggle="modal" data-target="#deleteEvent">
+					Delete Event
+					</button>
+				</div>
+			</div>
+	</div>
+	</div>
+	</div>
+		<!-- Modal holding event creation -->
+		<div class="modal fade" id="createEvent" tabindex="-1" aria-labelledby="createEvent" aria-hidden="true">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h2 class="modal-title fs-5" id="profilePictureModalLabel">New Event Info:</h2>
+					</div>
+					<form action="/createNewEvent" method="POST">
+						<div class="modal-body">
+							<div class="form-group">
+								<label for="daEventName">Event Name</label>
+								<input name="daEventName" class="form-control" id="daEventName" placeholder="Cool Event Name!">
+							</div>
+							<div class="form-group">
+								<label for="daEventLocation">Location</label>
+								<input name="daEventLocation" class="form-control" id="daEventLocation" placeholder="Where is it?">
+							</div>
+							
+							<div class="row">
+								<div class="col">
+									<div class="form-group">
+										<label for="monthSelect">Month</label>
+										<div style="height: 40px; width: 150px;">
+											<select name="daEventMonth" class="form-control" id="monthSelect">
+											  <option>January</option>
+											  <option>Febuary</option>
+											  <option>March</option>
+											  <option>April</option>
+											  <option>May</option>
+											  <option>June</option>
+											  <option>July</option>
+											  <option>August</option>
+											  <option>September</option>
+											  <option>October</option>
+											  <option>November</option>
+											  <option>December</option>
+											</select>
+											<script>
+												
+												const monthSelect = document.getElementById('monthSelect');
+
+												// When user clicks the dropdown → expand it
+												monthSelect.addEventListener('mousedown', function () {
+													this.size = 6;   // show 6 items max
+												});
+
+												// When dropdown loses focus → collapse it
+												monthSelect.addEventListener('blur', function () {
+													this.size = 1;
+												});
+
+												// When user selects an option → collapse immediately
+												monthSelect.addEventListener('change', function () {
+													this.size = 1;
+													this.blur();
+												});
+												
+											</script>
+										</div>
+									</div>
+								</div>
+								<div class="col">
+									<div class="form-group">
+										<label for="daySelect">Day</label>
+										<div style="height: 40px;">
+											<select name="daEventDay" class="form-control" id="daySelect">
+											  <option>1</option>
+											  <option>2</option>
+											  <option>3</option>
+											  <option>4</option>
+											  <option>5</option>
+											  <option>6</option>
+											  <option>7</option>
+											  <option>8</option>
+											  <option>9</option>
+											  <option>10</option>
+											  <option>11</option>
+											  <option>12</option>
+											  <option>13</option>
+											  <option>14</option>
+											  <option>15</option>
+											  <option>16</option>
+											  <option>17</option>
+											  <option>18</option>
+											  <option>19</option>
+											  <option>20</option>
+											  <option>21</option>
+											  <option>22</option>
+											  <option>23</option>
+											  <option>24</option>
+											  <option>25</option>
+											  <option>26</option>
+											  <option>27</option>
+											  <option>28</option>
+											  <option>29</option>
+											  <option>30</option>
+											  <option>31</option>
+											</select>
+											<script>
+												
+												const daySelect = document.getElementById('daySelect');
+
+												// When user clicks the dropdown → expand it
+												daySelect.addEventListener('mousedown', function () {
+													this.size = 6;   // show 6 items max
+												});
+
+												// When dropdown loses focus → collapse it
+												daySelect.addEventListener('blur', function () {
+													this.size = 1;
+												});
+
+												// When user selects an option → collapse immediately
+												daySelect.addEventListener('change', function () {
+													this.size = 1;
+													this.blur();  
+												});
+												
+											</script>
+										</div>
+									</div>
+								</div>
+								<div class="col">
+									<div class="form-group">
+										<label for="daHour">Hour</label>
+										<input name="daHour" class="form-control" id="daHour" placeholder="HH">
+									</div>
+								</div>
+								<div class="col">
+									<div class="form-group">
+										<label for="daMinute">Minute</label>
+										<input name="daMinute" class="form-control" id="daMinute" placeholder="MM">
+									</div>
+								</div>
+							</div>
+							
+							<div class="form-group">
+								<label for="daEventDescription">Description</label>
+								<textarea name="daEventDescription" class="form-control" id="daEventDescription" rows="4"></textarea>
+							</div>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+							<button type="submit" class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
+							onmouseover="this.style.backgroundColor='#0A69C8'"
+							onmouseout="this.style.backgroundColor='#3c5096'">Create Event</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+		
+		<!-- Modal holding event deletion -->
+		<div class="modal fade" id="deleteEvent" tabindex="-1" aria-labelledby="deleteEvent" aria-hidden="true">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h2 class="modal-title fs-5" id="profilePictureModalLabel">Delete Event:</h2>
+					</div>
+					<form action="/deleteEvent" method="POST">
+						<div class="modal-body">
+							<div class="col">
+								<div class="form-group">
+									<label for="eventDeletion">Event Name</label>
+									<div style="height: 40px;">
+										<select name="daEventDeleteName" class="form-control" id="eventDeletion">
+										{% for z in range(eventNum) %}
+										  <option>{{daRows[z][1]}}</option>
+										{% endfor %}
+										</select>
+										<script>
+											
+											const eventDeletion = document.getElementById('eventDeletion');
+
+											// When user clicks the dropdown → expand it
+											eventDeletion.addEventListener('mousedown', function () {
+												if ({{eventNum}} > 5){
+													this.size = 6;  } // show 6 items max
+												else{
+													this.size = {{eventNum}};}
+											});
+
+											// When dropdown loses focus → collapse it
+											eventDeletion.addEventListener('blur', function () {
+												this.size = 1;
+											});
+
+											// When user selects an option → collapse immediately
+											eventDeletion.addEventListener('change', function () {
+												this.size = 1;
+												this.blur();  
+											});
+											
+										</script>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+							<button type="submit" class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
+							onmouseover="this.style.backgroundColor='#0A69C8'"
+							onmouseout="this.style.backgroundColor='#3c5096'">Delete Event</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+</section>
+{% endif %}
+
 {% for c in range(eventRows) %}
-<div class="row text-center d-flex justify-content-center mb-4">
+<div class="row text-center d-flex justify-content-center mb-4 mt-3">
 	  <div class="col-sm-5">
 		<div class="card">
 		  <div class="card-body">
 			<h5 class="card-title">{{daRows[2*c][1]}}</h5>
 			<p class="card-text">{{daRows[2*c][2]}}</p>
 			<p class="card-text">{{daRows[2*c][4]}}</p>
-			<a href="loadEvent{{2*c}}" class="btn btn-primary">See Details</a>
+			<a href="loadEvent{{2*c}}" class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
+							onmouseover="this.style.backgroundColor='#0A69C8'"
+							onmouseout="this.style.backgroundColor='#3c5096'">See Details</a>
 		  </div>
 		</div>
 	  </div>
@@ -24,7 +265,9 @@
 			<h5 class="card-title">{{daRows[1+2*c][1]}}</h5>
 			<p class="card-text">{{daRows[1+2*c][2]}}</p>
 			<p class="card-text">{{daRows[1+2*c][4]}}</p>
-			<a href="loadEvent{{2*c+1}}" class="btn btn-primary">See Details</a>
+			<a href="loadEvent{{2*c+1}}" class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
+							onmouseover="this.style.backgroundColor='#0A69C8'"
+							onmouseout="this.style.backgroundColor='#3c5096'">See Details</a>
 		  </div>
 		</div>
 	  </div>

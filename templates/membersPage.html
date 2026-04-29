@@ -1,0 +1,46 @@
+{% extends "baseTemplate.html" %}
+{% block title %}Members{% endblock%}
+{% block header %}
+<h1 class="text-center">Members</h1>
+{% endblock %}
+{% block content %}
+
+{% for c in range(rowCount) %}
+<div class="row text-center d-flex justify-content-center mb-4">
+	  <div class="col-sm-5">
+		<div class="card">
+		  <div class="card-body">
+			<h5 class="card-title">{{memberRows[2*c][1]}}</h5>
+			<p class="card-text">Phone: {{memberRows[2*c][2]}}</p>
+			<p class="card-text">Email: {{memberRows[2*c][3]}}</p>
+			<p class="card-text">Role: {{memberRows[2*c][4]}}</p>
+			<p class="card-text">Joined: {{memberRows[2*c][5]}}</p>
+			<p class="card-text">Last Seen: {{memberRows[2*c][6]}}</p>
+			<p class="card-text">Flagged: {{memberRows[2*c][7]}}</p>
+			<a href="loadMember{{2*c}}" class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
+							onmouseover="this.style.backgroundColor='#0A69C8'"
+							onmouseout="this.style.backgroundColor='#3c5096'">See Details</a>
+		  </div>
+		</div>
+	  </div>
+	  {% if 2*c+1 < memberNum %}
+	  <div class="col-sm-5">
+		<div class="card">
+		  <div class="card-body">
+			<h5 class="card-title">{{memberRows[1+2*c][1]}}</h5>
+			<p class="card-text">Phone: {{memberRows[1+2*c][2]}}</p>
+			<p class="card-text">Email: {{memberRows[1+2*c][3]}}</p>
+			<p class="card-text">Role: {{memberRows[1+2*c][4]}}</p>
+			<p class="card-text">Joined: {{memberRows[1+2*c][5]}}</p>
+			<p class="card-text">Last Seen: {{memberRows[1+2*c][6]}}</p>
+			<p class="card-text">Flagged: {{memberRows[1+2*c][7]}}</p>
+			<a href="loadMember{{2*c+1}}" class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
+							onmouseover="this.style.backgroundColor='#0A69C8'"
+							onmouseout="this.style.backgroundColor='#3c5096'">See Details</a>
+		  </div>
+		</div>
+	  </div>
+	  {% endif %}
+</div>
+{% endfor %}
+{% endblock %}

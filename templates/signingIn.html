@@ -4,6 +4,7 @@
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" 
 	integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" 
 	crossorigin="anonymous">
+	<link rel="icon" href= "{{url_for('static', filename= 'favicon.ico')}}">
 	<title>Sign In</title>
 	</head>
 	<body>
@@ -15,10 +16,15 @@
 		  </button>
 		</nav>
 		
+		{% if ohno == None %}
 		<div class="alert alert-primary" role="alert">
 			Please sign into your account.
 		</div>
-		
+		{% else %}
+		<div class="alert alert-danger" role="alert">
+			{{ohno}}
+		</div>
+		{% endif %}
 		<form action="{{ url_for('signIn') }}" method="POST" class="p-4 border rounded" style="max-width: 1000px;">			
 			<div class="form-group">
 				<label for="exampleDropdownFormUsername">User Name</label>
@@ -28,15 +34,9 @@
 				<label for="exampleDropdownFormPassword">Password</label>
 				<input type="password" class="form-control" id="exampleDropdownFormPassword" name="password" placeholder="Password">
 			</div>
-			<div class="form-group">
-				<div class="form-check">
-					<input type="checkbox" class="form-check-input" id="dropdownCheck2">
-					<label class="form-check-label" for="dropdownCheck2">
-						Remember me
-					</label>
-				</div>
-			</div>
-			<button type="submit" class="btn btn-primary">Sign in</button>
+			<button type="submit" class="btn btn-primary" style="background-color:#3c5096; transition:background-color .2s ease;"
+							onmouseover="this.style.backgroundColor='#0A69C8'"
+							onmouseout="this.style.backgroundColor='#3c5096'">Sign in</button>
 		</form>
 		
 		<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" 
