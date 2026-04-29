@@ -80,7 +80,13 @@
 				<h5 class="card-title">{{memberRows[2*c][1]}}</h5>
 				<p class="card-text">Phone: {{memberRows[2*c][2]}}</p>
 				<p class="card-text">Email: {{memberRows[2*c][3]}}</p>
-				<p class="card-text">Role: {{memberRows[2*c][4]}}</p>
+				{% if memberRows[2*c][4] == 1 %}
+				<p class="card-text">Role: Member</p>
+				{% elif memberRows[2*c][4] == 2 %}
+				<p class="card-text">Role: Officer</p>
+				{% elif memberRows[2*c][4] == 3 %}
+				<p class="card-text">Role: Admin</p>
+				{% endif %}
 				<p class="card-text">Joined: {{memberRows[2*c][5]}}</p>
 				<p class="card-text">Last Seen: {{memberRows[2*c][6]}}</p>
 				<p class="card-text">Flagged: {{memberRows[2*c][7]}}</p>
@@ -97,7 +103,13 @@
 				<h5 class="card-title">{{memberRows[1+2*c][1]}}</h5>
 				<p class="card-text">Phone: {{memberRows[1+2*c][2]}}</p>
 				<p class="card-text">Email: {{memberRows[1+2*c][3]}}</p>
-				<p class="card-text">Role: {{memberRows[1+2*c][4]}}</p>
+				{% if memberRows[1+2*c][4] == 1 %}
+				<p class="card-text">Role: Member</p>
+				{% elif memberRows[1+2*c][4] == 2 %}
+				<p class="card-text">Role: Officer</p>
+				{% elif memberRows[1+2*c][4] == 3 %}
+				<p class="card-text">Role: Admin</p>
+				{% endif %}
 				<p class="card-text">Joined: {{memberRows[1+2*c][5]}}</p>
 				<p class="card-text">Last Seen: {{memberRows[1+2*c][6]}}</p>
 				<p class="card-text">Flagged: {{memberRows[1+2*c][7]}}</p>
